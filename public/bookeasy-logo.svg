@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
+  <title id="title">BookEasy</title>
+  <desc id="desc">BookEasy logo with a white calendar outline and blue check mark and details on a black background.</desc>
+  <rect width="1024" height="1024" fill="#050505"/>
+  <g transform="translate(0 10)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="332" y="188" width="360" height="330" rx="38" stroke="#F5F7FA" stroke-width="24"/>
+    <path d="M332 278h360" stroke="#F5F7FA" stroke-width="24"/>
+    <path d="M414 158v64M610 158v64" stroke="#F5F7FA" stroke-width="24"/>
+    <path d="m402 380 55 54 103-112" stroke="#258BFF" stroke-width="30"/>
+    <path d="M402 472h220" stroke="#258BFF" stroke-width="18"/>
+  </g>
+  <text x="512" y="700" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="112" font-weight="700" letter-spacing="-5">
+    <tspan fill="#F5F7FA">Book</tspan><tspan fill="#258BFF">Easy</tspan>
+  </text>
+</svg>
