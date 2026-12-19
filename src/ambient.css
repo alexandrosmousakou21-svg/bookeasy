@@ -431,3 +431,17 @@
     transition: none;
   }
 }
+
+
+/* Original BookEasy Hero reused as the background on internal routes. */
+.bookeasy-hero-background-frame {
+  position: fixed;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: #26323F;
+}

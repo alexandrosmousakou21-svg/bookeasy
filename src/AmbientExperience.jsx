@@ -71,7 +71,15 @@ export default function AmbientExperience({ children }) {
 
   return (
     <MotionContext.Provider value={{ reduced }}>
-      <AmbientScene reduced={reduced} scene={scene} />
+      {pathname !== "/" && (
+        <iframe
+          className="bookeasy-hero-background-frame"
+          title="BookEasy animated background"
+          src="/bookeasy-hero.html?background=1"
+          aria-hidden="true"
+          tabIndex={-1}
+        />
+      )}
       <div className="experience-content" data-reduced-motion={reduced} data-scene={scene}>{children}</div>
     </MotionContext.Provider>
   );

@@ -1,0 +1,409 @@
+/* BOOKEASY — DIGITAL ATELIER / NEW HOMEPAGE IDENTITY */
+.home-layout {
+  --atelier-ink:#11151b;
+  --atelier-paper:#f4f1e9;
+  --atelier-lime:#d5ff3f;
+  --atelier-coral:#ff705d;
+  --atelier-violet:#a69bff;
+  position:relative;
+  isolation:isolate;
+  min-height:100vh;
+  overflow:hidden;
+  color:var(--atelier-ink)!important;
+  background:var(--atelier-paper)!important;
+  font-family:Inter, ui-sans-serif, system-ui, sans-serif;
+}
+.home-layout::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:min(68vw,1000px);
+  aspect-ratio:1;
+  top:-28%;
+  right:-20%;
+  border-radius:50%;
+  background:conic-gradient(from 20deg,var(--atelier-lime),#f8c9a9,var(--atelier-violet),#b9e9dc,var(--atelier-lime));
+  filter:blur(85px);
+  opacity:.48;
+  animation:atelier-drift 19s ease-in-out infinite alternate;
+  pointer-events:none;
+}
+.home-layout::after {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:550px;
+  height:550px;
+  left:-260px;
+  bottom:-180px;
+  border-radius:50%;
+  background:var(--atelier-coral);
+  filter:blur(110px);
+  opacity:.19;
+  animation:atelier-drift 23s ease-in-out infinite alternate-reverse;
+  pointer-events:none;
+}
+.home-layout .home-hero {
+  position:relative;
+  min-height:min(760px,86vh);
+  display:grid;
+  grid-template-columns:minmax(0,1.05fr) minmax(380px,.95fr);
+  align-items:center;
+  gap:clamp(32px,6vw,100px);
+  padding:clamp(54px,8vw,120px) clamp(24px,8vw,130px);
+}
+.home-layout :is(h1,.home-hero h1) {
+  max-width:850px;
+  color:var(--atelier-ink)!important;
+  font-size:clamp(3.5rem,7.7vw,8.2rem)!important;
+  line-height:.91!important;
+  letter-spacing:-.085em!important;
+  font-weight:850!important;
+}
+.home-layout :is(p,.home-hero p) {
+  color:#555c60;
+}
+.home-layout .home-future-visual {
+  position:relative;
+  min-height:490px;
+  display:grid;
+  place-items:center;
+  border-radius:42% 58% 55% 45% / 48% 42% 58% 52%;
+  background:linear-gradient(145deg,#d5ff3f 0%,#b9e9dc 38%,#a69bff 72%,#ffb09c 100%);
+  box-shadow:0 45px 110px rgba(27,37,34,.17);
+  animation:atelier-morph 13s ease-in-out infinite alternate;
+}
+.home-layout .future-core {
+  position:relative;
+  z-index:2;
+  width:min(65%,330px);
+  aspect-ratio:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  border:1px solid rgba(255,255,255,.75);
+  border-radius:36px;
+  background:rgba(255,255,255,.68);
+  backdrop-filter:blur(22px);
+  box-shadow:0 25px 70px rgba(17,21,27,.17);
+  transform:rotate(-7deg);
+}
+.home-layout .future-core-mark {
+  display:grid;
+  place-items:center;
+  width:74px;
+  height:74px;
+  border-radius:24px;
+  background:var(--atelier-ink);
+  color:var(--atelier-lime);
+  font-size:42px;
+  font-weight:900;
+}
+.home-layout .future-core strong {
+  font-size:clamp(25px,3vw,42px);
+  letter-spacing:-.07em;
+}
+.home-layout .future-core small {
+  font-size:9px;
+  letter-spacing:.22em;
+  font-weight:800;
+}
+.home-layout .future-orbit {
+  position:absolute;
+  border:1px solid rgba(17,21,27,.28);
+  border-radius:50%;
+  transform:rotate(-25deg);
+}
+.home-layout .orbit-one { width:115%; height:42%; }
+.home-layout .orbit-two { width:95%; height:72%; transform:rotate(55deg); }
+.home-layout .orbit-three { width:72%; height:112%; transform:rotate(78deg); }
+.home-layout .future-glow {
+  position:absolute;
+  width:170px;
+  height:170px;
+  right:8%;
+  top:8%;
+  border-radius:50%;
+  background:var(--atelier-coral);
+  filter:blur(5px);
+  opacity:.85;
+  animation:atelier-float 7s ease-in-out infinite;
+}
+.home-layout .future-float {
+  position:absolute;
+  z-index:3;
+  padding:14px 20px;
+  border:1px solid rgba(255,255,255,.8);
+  border-radius:16px;
+  background:rgba(255,255,255,.78);
+  color:var(--atelier-ink);
+  font-size:13px;
+  font-weight:750;
+  box-shadow:0 15px 35px rgba(17,21,27,.12);
+  backdrop-filter:blur(14px);
+  animation:atelier-float 6s ease-in-out infinite;
+}
+.home-layout .future-float-one { top:12%; left:-5%; }
+.home-layout .future-float-two { right:-5%; top:48%; animation-delay:-2s; }
+.home-layout .future-float-three { left:8%; bottom:8%; animation-delay:-4s; }
+.home-layout :is(a,button,.btn) {
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.home-layout :is(a,button,.btn):hover {
+  transform:translateY(-3px);
+}
+@keyframes atelier-drift {
+  from { transform:translate3d(-4%,2%,0) rotate(-12deg) scale(.92); }
+  to { transform:translate3d(5%,-5%,0) rotate(16deg) scale(1.12); }
+}
+@keyframes atelier-morph {
+  from { border-radius:42% 58% 55% 45% / 48% 42% 58% 52%; }
+  to { border-radius:58% 42% 43% 57% / 39% 58% 42% 61%; }
+}
+@keyframes atelier-float {
+  0%,100% { translate:0 0; }
+  50% { translate:0 -16px; }
+}
+@media(max-width:900px) {
+  .home-layout .home-hero {
+    grid-template-columns:1fr;
+    min-height:auto;
+    padding:55px 22px;
+  }
+  .home-layout .home-future-visual {
+    min-height:380px;
+    width:min(100%,560px);
+    margin:10px auto 35px;
+  }
+  .home-layout :is(h1,.home-hero h1) {
+    font-size:clamp(3.1rem,12vw,6rem)!important;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .home-layout::before,.home-layout::after,
+  .home-layout .home-future-visual,
+  .home-layout .future-glow,
+  .home-layout .future-float { animation:none!important; }
+}
+
+/* BOOKEASY — HERO REDESIGN */
+.home-layout {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 82% 18%, rgba(166,155,255,.17), transparent 34%),
+    radial-gradient(ellipse at 12% 78%, rgba(213,255,63,.10), transparent 32%),
+    #11151b !important;
+}
+
+.home-layout::before,
+.home-layout::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  border-radius: 50%;
+  filter: blur(2px);
+  animation: be-orbit 18s ease-in-out infinite alternate;
+}
+
+.home-layout::before {
+  width: 380px;
+  height: 380px;
+  right: -130px;
+  top: 100px;
+  border: 1px solid rgba(213,255,63,.23);
+  box-shadow: 0 0 100px rgba(213,255,63,.08), inset 0 0 80px rgba(166,155,255,.08);
+}
+
+.home-layout::after {
+  width: 220px;
+  height: 220px;
+  left: -100px;
+  bottom: 30px;
+  border: 1px solid rgba(166,155,255,.25);
+  animation-delay: -7s;
+}
+
+.home-hero {
+  position: relative;
+  min-height: min(760px, 88vh);
+  display: grid;
+  align-items: center;
+  padding: clamp(36px, 7vw, 100px) clamp(20px, 7vw, 110px) !important;
+}
+
+.home-hero h1 {
+  max-width: 900px;
+  font-size: clamp(48px, 8vw, 112px) !important;
+  line-height: .98 !important;
+  letter-spacing: -.075em !important;
+  font-weight: 850 !important;
+  text-wrap: balance;
+}
+
+.home-hero p {
+  max-width: 580px;
+  line-height: 1.75 !important;
+  font-size: clamp(15px, 1.5vw, 19px) !important;
+}
+
+.home-future-visual {
+  filter: drop-shadow(0 25px 70px rgba(213,255,63,.14));
+  animation: be-float 7s ease-in-out infinite;
+}
+
+.home-hero button,
+.home-hero a {
+  transition: transform .25s ease, box-shadow .25s ease, filter .25s ease !important;
+}
+
+.home-hero button:hover,
+.home-hero a:hover {
+  transform: translateY(-4px);
+  filter: brightness(1.08);
+  box-shadow: 0 14px 40px rgba(213,255,63,.13);
+}
+
+@keyframes be-orbit {
+  from { transform: translate3d(0, -12px, 0) rotate(0deg); }
+  to { transform: translate3d(-25px, 22px, 0) rotate(18deg); }
+}
+
+@keyframes be-float {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-14px) rotate(1deg); }
+}
+
+@media (max-width: 700px) {
+  .home-hero {
+    min-height: auto;
+    padding: 65px 20px 45px !important;
+  }
+  .home-hero h1 {
+    font-size: clamp(43px, 12vw, 68px) !important;
+  }
+}
+
+/* BOOKEASY — SERVICE CARDS */
+.home-layout [class*="service"],
+.home-layout [class*="category"],
+.home-layout .home-product-preview {
+  transition: transform .35s ease, border-color .35s ease,
+              box-shadow .35s ease, background .35s ease;
+}
+
+.home-layout [class*="service"]:hover,
+.home-layout [class*="category"]:hover,
+.home-layout .home-product-preview:hover {
+  transform: translateY(-8px);
+  border-color: rgba(213,255,63,.55) !important;
+  box-shadow: 0 24px 65px rgba(0,0,0,.28),
+              0 0 30px rgba(213,255,63,.09);
+}
+
+.home-layout [class*="service"],
+.home-layout [class*="category"] {
+  border-radius: 22px;
+  backdrop-filter: blur(16px);
+}
+
+.home-layout [class*="service"] *,
+.home-layout [class*="category"] * {
+  transition: color .25s ease, transform .25s ease;
+}
+
+.home-layout [class*="service"]:hover svg,
+.home-layout [class*="category"]:hover svg {
+  transform: scale(1.12) rotate(-5deg);
+}
+
+.home-layout ::selection {
+  color: #11151b;
+  background: #d5ff3f;
+}
+
+/* BOOKEASY — ANIMATED ATMOSPHERE */
+.home-layout {
+  background-image:
+    linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px),
+    radial-gradient(ellipse at 75% 20%, rgba(166,155,255,.19), transparent 38%),
+    radial-gradient(ellipse at 20% 85%, rgba(213,255,63,.12), transparent 38%),
+    linear-gradient(135deg, #11151b, #191d25 55%, #11151b) !important;
+  background-size: 42px 42px, 42px 42px, 160% 160%, 160% 160%, 100% 100% !important;
+  animation: be-background 18s ease-in-out infinite alternate;
+}
+
+.home-layout::before {
+  animation: be-orbit 18s ease-in-out infinite alternate,
+             be-glow 8s ease-in-out infinite alternate;
+}
+
+.home-layout::after {
+  animation: be-orbit 22s ease-in-out infinite alternate-reverse,
+             be-glow 10s ease-in-out infinite alternate;
+}
+
+@keyframes be-background {
+  0% { background-position: 0 0, 0 0, 0% 30%, 100% 70%, center; }
+  100% { background-position: 20px 20px, 20px 20px, 100% 70%, 0% 30%, center; }
+}
+
+@keyframes be-glow {
+  from { opacity: .35; filter: blur(2px); }
+  to { opacity: .9; filter: blur(8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-layout, .home-layout::before, .home-layout::after,
+  .home-future-visual {
+    animation: none !important;
+  }
+}
+
+/* BOOKEASY — INTERACTIVE ELEMENTS */
+.home-layout button,
+.home-layout a,
+.home-layout [role="button"] {
+  position: relative;
+  overflow: hidden;
+  transition: transform .25s ease, box-shadow .25s ease,
+              border-color .25s ease, filter .25s ease !important;
+}
+
+.home-layout button::after,
+.home-layout a::after,
+.home-layout [role="button"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%,
+    rgba(255,255,255,.16) 48%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform .65s ease;
+  pointer-events: none;
+}
+
+.home-layout button:hover::after,
+.home-layout a:hover::after,
+.home-layout [role="button"]:hover::after {
+  transform: translateX(120%);
+}
+
+.home-layout button:hover,
+.home-layout a:hover,
+.home-layout [role="button"]:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(0,0,0,.25);
+}
+
+.home-layout button:focus-visible,
+.home-layout a:focus-visible,
+.home-layout [role="button"]:focus-visible {
+  outline: 2px solid #d5ff3f;
+  outline-offset: 4px;
+}

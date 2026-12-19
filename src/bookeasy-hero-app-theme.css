@@ -1,0 +1,663 @@
+/* =========================================================
+   BOOKEASY — INTERNAL PAGES / ORIGINAL HERO THEME
+   Homepage remains untouched.
+   Application logic and Supabase remain untouched.
+   ========================================================= */
+
+#root .experience-content:not(:has(.be-home)) {
+  --be-app-white: #FFFFFF;
+  --be-app-silver: #E1E6EF;
+  --be-app-muted: #D0D8E2;
+  --be-app-gray: #596777;
+  --be-app-gray-light: #718196;
+  color: var(--be-app-white);
+}
+
+/* Internal page typography */
+#root .experience-content:not(:has(.be-home))
+:is(
+  .app-shell,
+  .customer-page,
+  .public-page,
+  .auth-layout,
+  .booking-layout
+) {
+  color: #FFFFFF !important;
+}
+
+/* All visible textual content on internal pages */
+#root .experience-content:not(:has(.be-home))
+:is(
+  .app-shell,
+  .customer-page,
+  .public-page,
+  .auth-layout,
+  .booking-layout
+) :is(
+  h1,h2,h3,h4,h5,h6,
+  p,span,strong,b,label,small,
+  a,li,dt,dd,th,td,legend,
+  .muted,.description,.eyebrow,
+  .breadcrumbs,.subtitle,.helper-text
+) {
+  color: #FFFFFF !important;
+}
+
+/* Preserve the original Hero animated background */
+.bookeasy-hero-background-frame {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+}
+
+#root .experience-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* Gray 3D banners — internal pages only */
+#root .experience-content:not(:has(.be-home))
+:is(
+  .link-banner,
+  .available-banner,
+  .notice,
+  .notification-error,
+  .notification-success,
+  .professional-ai-reply,
+  .customer-hero,
+  .announcement-banner
+) {
+  color: #FFFFFF !important;
+  background:
+    linear-gradient(
+      145deg,
+      #718196 0%,
+      #596777 48%,
+      #3F4D5E 100%
+    ) !important;
+  border: 1px solid rgba(225,230,239,.38) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.22),
+    0 5px 0 rgba(15,24,35,.42),
+    0 13px 28px rgba(0,0,0,.30),
+    0 0 18px rgba(180,198,220,.10) !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,.24);
+}
+
+/* Every banner's internal text and icons */
+#root .experience-content:not(:has(.be-home))
+:is(
+  .link-banner,
+  .available-banner,
+  .notice,
+  .notification-error,
+  .notification-success,
+  .professional-ai-reply,
+  .customer-hero,
+  .announcement-banner
+) :is(
+  h1,h2,h3,h4,h5,p,
+  span,strong,b,small,label,
+  a,button,svg
+) {
+  color: #FFFFFF !important;
+  stroke: #FFFFFF;
+}
+
+/* Banner hover depth */
+#root .experience-content:not(:has(.be-home))
+:is(.link-banner,.available-banner,.announcement-banner):hover {
+  filter: brightness(1.10);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.28),
+    0 6px 0 rgba(15,24,35,.38),
+    0 17px 34px rgba(0,0,0,.36),
+    0 0 24px rgba(180,198,220,.16) !important;
+}
+
+/* Inner banner decorative surfaces */
+#root .experience-content:not(:has(.be-home))
+:is(.link-banner,.available-banner) .link-art {
+  color: #FFFFFF !important;
+  background: linear-gradient(145deg,#8292A5,#4B5B6E) !important;
+  border: 1px solid rgba(255,255,255,.28) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.20),
+    0 5px 12px rgba(0,0,0,.22) !important;
+}
+
+/* Inputs remain readable against the Hero background */
+#root .experience-content:not(:has(.be-home))
+:is(
+  .app-shell,
+  .customer-page,
+  .public-page,
+  .auth-layout,
+  .booking-layout
+) :is(input,textarea,select) {
+  color: #FFFFFF !important;
+  caret-color: #FFFFFF;
+}
+
+#root .experience-content:not(:has(.be-home))
+:is(input,textarea)::placeholder {
+  color: #D0D8E2 !important;
+  opacity: .8;
+}
+
+
+/* =========================================================
+   BOOKEASY — INTERNAL PAGES: ORIGINAL HERO BACKGROUND
+   Final override. Homepage (.be-home) is explicitly excluded.
+   ========================================================= */
+
+#root .experience-content:not(:has(.be-home)) {
+  color: #FFFFFF !important;
+  background: transparent !important;
+}
+
+/* Let the original animated Hero remain visible behind the app. */
+#root .experience-content:not(:has(.be-home)) :is(
+  .app-shell,
+  .main-content,
+  .content,
+  .public-page,
+  .customer-page,
+  .auth-layout,
+  .booking-layout,
+  .auth-form-wrap,
+  .auth-form
+) {
+  color: #FFFFFF !important;
+  background: transparent !important;
+  background-image: none !important;
+}
+
+/* Translucent navy glass: no opaque white or cream surfaces. */
+#root .experience-content:not(:has(.be-home)) .app-shell :is(
+  .panel, .stat-card, .dashboard-card, .glass-card, .table-panel,
+  .calendar-card, .calendar-panel, .settings-panel,
+  .subscription-panel, .support-panel, .professional-card,
+  .professional-ai-card, .service-card, .staff-card, .customer-card,
+  .customer-section-card, .customer-profile-panel, .booking-card,
+  .form-panel, .weekly-activity, .empty-state, .settings-list,
+  .customer-appointment, .search-box, .workspace-switcher,
+  .user-row
+) {
+  color: #FFFFFF !important;
+  background: rgba(38, 50, 63, .22) !important;
+  border: 1px solid rgba(225, 230, 239, .20) !important;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .16) !important;
+  backdrop-filter: blur(12px) saturate(115%) !important;
+}
+
+/* Sidebar and topbar remain part of the same Hero atmosphere. */
+#root .experience-content:not(:has(.be-home)) .app-shell :is(
+  .sidebar, .topbar
+) {
+  color: #FFFFFF !important;
+  background: rgba(25, 39, 54, .48) !important;
+  border-color: rgba(225, 230, 239, .18) !important;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .16) !important;
+  backdrop-filter: blur(16px) saturate(120%) !important;
+}
+
+/* All internal page typography is white. */
+#root .experience-content:not(:has(.be-home)) :is(
+  h1, h2, h3, h4, h5, h6, p, span, strong, b, small,
+  label, a, li, th, td, time, summary, dt, dd, legend,
+  .muted, .description, .eyebrow, .breadcrumbs,
+  .subtitle, .helper-text, .page-header, .panel-heading
+) {
+  color: #FFFFFF !important;
+}
+
+/* Inputs stay readable without hiding the animated background. */
+#root .experience-content:not(:has(.be-home)) :is(
+  input:not([type="checkbox"]):not([type="radio"]),
+  select, textarea
+) {
+  color: #FFFFFF !important;
+  background: rgba(25, 39, 54, .58) !important;
+  border: 1px solid rgba(225, 230, 239, .30) !important;
+  box-shadow: inset 0 1px 5px rgba(0, 0, 0, .14) !important;
+}
+
+#root .experience-content:not(:has(.be-home)) :is(
+  input, textarea, select
+)::placeholder {
+  color: rgba(255, 255, 255, .66) !important;
+}
+
+/* Buttons stay navy/silver, not gray banners. */
+#root .experience-content:not(:has(.be-home)) :is(
+  .primary-button, .outline-button, .icon-button,
+  .quick-action, .public-link, .mini-action,
+  .notification-action, .text-link, .tab-item.active,
+  .auth-form button[type="submit"]
+) {
+  color: #FFFFFF !important;
+  background: linear-gradient(145deg, #26394E, #172431) !important;
+  border: 1px solid rgba(225, 230, 239, .28) !important;
+  box-shadow: 0 5px 16px rgba(0, 0, 0, .22) !important;
+}
+
+#root .experience-content:not(:has(.be-home)) :is(
+  .primary-button, .outline-button, .icon-button,
+  .quick-action, .public-link, .mini-action,
+  .notification-action, .text-link, .tab-item.active,
+  .auth-form button[type="submit"]
+) :is(span, strong, b, small, svg, path) {
+  color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+}
+
+/* Only actual banners receive the gray 3D treatment. */
+#root .experience-content:not(:has(.be-home)) :is(
+  .link-banner,
+  .available-banner,
+  .notice,
+  .notification-error,
+  .notification-success,
+  .professional-ai-reply,
+  .announcement-banner
+) {
+  color: #FFFFFF !important;
+  background: linear-gradient(
+    145deg,
+    #8797A7 0%,
+    #596777 48%,
+    #354454 100%
+  ) !important;
+  border: 1px solid rgba(225, 230, 239, .42) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .24),
+    0 5px 0 rgba(15, 24, 35, .42),
+    0 13px 28px rgba(0, 0, 0, .30),
+    0 0 18px rgba(180, 198, 220, .10) !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .24) !important;
+}
+
+#root .experience-content:not(:has(.be-home)) :is(
+  .link-banner,
+  .available-banner,
+  .notice,
+  .notification-error,
+  .notification-success,
+  .professional-ai-reply,
+  .announcement-banner
+) :is(h1,h2,h3,h4,p,span,strong,b,small,label,a,button,svg) {
+  color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+}
+
+/* Keep nested banner details within the gray banner palette. */
+#root .experience-content:not(:has(.be-home)) :is(
+  .link-banner, .available-banner
+) :is(.link-art, .booking-url) {
+  color: #FFFFFF !important;
+  background: rgba(25, 39, 54, .40) !important;
+  border: 1px solid rgba(225, 230, 239, .30) !important;
+}
+
+/* Preserve the homepage Hero and its sphere without modification. */
+
+
+/* BOOKEASY — HORIZONTAL DASHBOARD NAVIGATION */
+@media (min-width: 801px) {
+  #root .experience-content:not(:has(.be-home)) .app-shell {
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 100vh !important;
+  }
+
+  #root .experience-content:not(:has(.be-home)) #dashboard-sidebar {
+    position: relative !important;
+    inset: auto !important;
+    z-index: 20 !important;
+    display: grid !important;
+    grid-template-columns: auto minmax(140px,200px) minmax(0,1fr) auto !important;
+    align-items: center !important;
+    gap: 12px !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 80px !important;
+    padding: 12px 20px !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    border: 0 !important;
+    border-bottom: 1px solid rgba(225,230,239,.25) !important;
+    border-radius: 0 !important;
+    background: rgba(25,39,54,.82) !important;
+    box-shadow: 0 9px 28px rgba(0,0,0,.25) !important;
+    backdrop-filter: blur(18px) saturate(125%) !important;
+  }
+
+  #dashboard-sidebar .sidebar-top {
+    display: flex !important;
+    align-items: center !important;
+    min-width: max-content !important;
+    margin: 0 !important;
+  }
+
+  #dashboard-sidebar .sidebar-collapse,
+  #dashboard-sidebar .nav-caption {
+    display: none !important;
+  }
+
+  #dashboard-sidebar .workspace-switcher {
+    display: flex !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+  }
+
+  #dashboard-sidebar > nav {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 7px !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+  }
+
+  #dashboard-sidebar .nav-item {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 7px !important;
+    min-height: 42px !important;
+    padding: 9px 12px !important;
+    color: #fff !important;
+    background: rgba(38,57,78,.48) !important;
+    border: 1px solid rgba(225,230,239,.25) !important;
+    border-radius: 11px !important;
+    white-space: nowrap !important;
+    text-decoration: none !important;
+  }
+
+  #dashboard-sidebar .nav-item:is(:hover,.active),
+  #dashboard-sidebar .nav-item[aria-current="page"] {
+    color: #fff !important;
+    background: linear-gradient(145deg,#26394E,#172431) !important;
+    border-color: rgba(225,230,239,.55) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.18),
+                0 5px 14px rgba(0,0,0,.25) !important;
+  }
+
+  #dashboard-sidebar .nav-item :is(span,svg,path,b) {
+    color: #fff !important;
+    stroke: #fff !important;
+  }
+
+  #dashboard-sidebar .nav-item.active::before {
+    display: none !important;
+  }
+
+  #dashboard-sidebar .sidebar-footer {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 8px !important;
+    min-width: max-content !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  #dashboard-sidebar .sidebar-footer :is(.public-link,.user-row) {
+    margin: 0 !important;
+    padding: 8px 10px !important;
+    color: #fff !important;
+    background: rgba(38,57,78,.42) !important;
+    border: 1px solid rgba(225,230,239,.22) !important;
+    border-radius: 10px !important;
+  }
+
+  #root .experience-content:not(:has(.be-home)) .app-shell > .main-content {
+    width: 100% !important;
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+  }
+}
+
+
+/* Professional entry page — same navy/silver Hero identity. */
+.professional-access-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: clamp(24px, 5vw, 64px);
+  color: #fff;
+}
+.professional-access-card {
+  width: min(100%, 680px);
+  padding: clamp(28px, 5vw, 56px);
+  border: 1px solid rgba(225,230,239,.28);
+  border-radius: 26px;
+  background: linear-gradient(145deg, rgba(38,57,78,.92), rgba(25,36,49,.94));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.16),
+              0 28px 75px rgba(0,0,0,.38);
+  backdrop-filter: blur(22px);
+}
+.professional-access-card h1 {
+  margin: 14px 0;
+  color: #fff;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.08;
+}
+.professional-access-card p {
+  color: rgba(225,230,239,.82);
+  line-height: 1.7;
+}
+.professional-access-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 28px;
+}
+.professional-access-actions > a {
+  min-width: 150px;
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  border-radius: 12px;
+  transition: transform .22s ease, box-shadow .22s ease;
+}
+.professional-access-actions > a:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(0,0,0,.32);
+}
+.professional-access-actions .primary-button {
+  color: #26323F !important;
+  background: linear-gradient(145deg,#fff,#cbd4df) !important;
+  border: 1px solid rgba(255,255,255,.8) !important;
+}
+.professional-access-actions .outline-button {
+  color: #fff !important;
+  background: linear-gradient(145deg,#344b62,#1c2a39) !important;
+  border: 1px solid rgba(225,230,239,.45) !important;
+}
+.professional-back-link {
+  display: inline-block;
+  margin-top: 26px;
+  color: #d7e0eb;
+}
+
+/* Booking flow — remove inherited green accents and use the Hero navy/silver system. */
+#root .experience-content .customer-booking-layout {
+  --business-accent: #8797A7 !important;
+  color: #fff !important;
+}
+#root .experience-content .customer-booking-layout .business-intro,
+#root .experience-content .customer-booking-layout .booking-card {
+  color: #fff !important;
+  background-color: rgba(29,43,58,.92) !important;
+  border: 1px solid rgba(225,230,239,.24) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12),
+              0 20px 48px rgba(0,0,0,.28) !important;
+  backdrop-filter: blur(18px) saturate(125%);
+}
+#root .experience-content .customer-booking-layout .business-intro {
+  background-image: linear-gradient(145deg,rgba(38,57,78,.88),rgba(25,36,49,.82)) !important;
+}
+#root .experience-content .customer-booking-layout :is(h1,h2,h3,p,label,strong,span) {
+  color: inherit;
+}
+#root .experience-content .customer-booking-layout :is(input,select,textarea) {
+  color: #fff !important;
+  background: rgba(17,29,42,.88) !important;
+  border: 1px solid rgba(225,230,239,.30) !important;
+}
+#root .experience-content .customer-booking-layout select option {
+  color: #fff;
+  background: #26323F;
+}
+#root .experience-content .customer-booking-layout .slot-grid button {
+  color: #e1e6ef !important;
+  background: linear-gradient(145deg,rgba(38,57,78,.88),rgba(25,36,49,.92)) !important;
+  border: 1px solid rgba(225,230,239,.24) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08),
+              0 5px 13px rgba(0,0,0,.20) !important;
+}
+#root .experience-content .customer-booking-layout .slot-grid button.selected,
+#root .experience-content .customer-booking-layout .slot-grid button[aria-pressed="true"] {
+  color: #26323F !important;
+  background: linear-gradient(145deg,#fff,#c4cfdb) !important;
+  border-color: #fff !important;
+  box-shadow: inset 0 1px 0 #fff,
+              0 8px 22px rgba(0,0,0,.30) !important;
+}
+#root .experience-content .customer-booking-layout :is(.primary-button,.public-booking-cta) {
+  color: #26323F !important;
+  background: linear-gradient(145deg,#fff,#c4cfdb) !important;
+  border: 1px solid rgba(255,255,255,.82) !important;
+  box-shadow: inset 0 1px 0 #fff,
+              0 8px 22px rgba(0,0,0,.28) !important;
+}
+#root .experience-content .customer-booking-layout .outline-button {
+  color: #fff !important;
+  background: linear-gradient(145deg,#344b62,#1c2a39) !important;
+  border: 1px solid rgba(225,230,239,.38) !important;
+}
+#root .experience-content .customer-booking-layout :is(.primary-button,.outline-button,.slot-grid button) {
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+#root .experience-content .customer-booking-layout :is(.primary-button,.outline-button,.slot-grid button):not(:disabled):hover {
+  transform: translateY(-2px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .professional-access-actions > a,
+  #root .experience-content .customer-booking-layout :is(.primary-button,.outline-button,.slot-grid button) {
+    transition: none;
+  }
+}
+
+
+/* BOOKEASY — CREAM MAIN MENU BANNERS */
+@media (min-width: 801px) {
+  #dashboard-sidebar .nav-item,
+  #dashboard-sidebar .nav-item:is(:hover, .active),
+  #dashboard-sidebar .nav-item[aria-current="page"] {
+    color: #171717 !important;
+    background: linear-gradient(145deg, #FFFFFF 0%, #F4F0E6 100%) !important;
+    border: 1px solid rgba(255,255,255,.9) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.95),
+      inset 0 -1px 0 rgba(190,181,164,.22),
+      0 4px 10px rgba(0,0,0,.20),
+      0 1px 3px rgba(0,0,0,.12) !important;
+  }
+
+  #dashboard-sidebar .nav-item :is(span, svg, path, b) {
+    color: #171717 !important;
+    stroke: #171717 !important;
+  }
+
+  #dashboard-sidebar .nav-item:hover {
+    background: linear-gradient(145deg, #FFFFFF 0%, #EAE4D7 100%) !important;
+    transform: translateY(-1px);
+  }
+}
+
+
+
+/* BOOKEASY — GLOBAL CREAM HERO FORM FIELDS */
+#root :is(input, textarea, select):not(
+  [type="checkbox"],
+  [type="radio"],
+  [type="range"],
+  [type="file"],
+  [type="submit"],
+  [type="button"],
+  [type="reset"],
+  [type="hidden"],
+  [type="image"]
+) {
+  color: #26323F !important;
+  background: linear-gradient(145deg, #FFFFFF 0%, #F4F0E6 100%) !important;
+  border: 1px solid rgba(135, 151, 167, .48) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.95),
+    0 3px 10px rgba(20,31,43,.08) !important;
+  color-scheme: light;
+}
+
+#root :is(input, textarea, select):not(
+  [type="checkbox"],
+  [type="radio"],
+  [type="range"],
+  [type="file"],
+  [type="submit"],
+  [type="button"],
+  [type="reset"],
+  [type="hidden"],
+  [type="image"]
+)::placeholder {
+  color: #697785 !important;
+  opacity: 1 !important;
+}
+
+#root :is(input, textarea, select):not(
+  [type="checkbox"],
+  [type="radio"],
+  [type="range"],
+  [type="file"],
+  [type="submit"],
+  [type="button"],
+  [type="reset"],
+  [type="hidden"],
+  [type="image"]
+):focus {
+  color: #26323F !important;
+  background: #FFFFFF !important;
+  border-color: #26394E !important;
+  outline: none !important;
+  box-shadow:
+    0 0 0 3px rgba(135,151,167,.22),
+    inset 0 1px 0 rgba(255,255,255,.95),
+    0 5px 16px rgba(20,31,43,.10) !important;
+}
+
+#root select option {
+  color: #26323F !important;
+  background: #F4F0E6 !important;
+}
+
+#root input:-webkit-autofill,
+#root input:-webkit-autofill:hover,
+#root input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #26323F !important;
+  box-shadow: 0 0 0 1000px #F4F0E6 inset !important;
+  transition: background-color 9999s ease-out;
+}
+
+#root [role="combobox"],
+#root [contenteditable="true"] {
+  color: #26323F !important;
+  background: linear-gradient(145deg, #FFFFFF 0%, #F4F0E6 100%) !important;
+  border-color: rgba(135,151,167,.48) !important;
+}

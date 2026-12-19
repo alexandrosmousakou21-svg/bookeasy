@@ -39,15 +39,15 @@ const fragmentShader = `
     float wave = sin(uv.x * 9.0 + uv.y * 6.0 + sin(uv.y * 5.0 - uTime * 0.19) * 1.9 + uTime * 0.24);
     float wave2 = cos(uv.x * 5.0 - uv.y * 9.0 + uTime * 0.18);
     float light = pow(max(0.0, wave * 0.5 + 0.5), 7.0);
-    // Warm cream and ivory ambient palette. Brand greens remain in the UI.
-    vec3 sage = vec3(0.961, 0.945, 0.910);
-    vec3 softLavender = vec3(0.988, 0.980, 0.961);
-    vec3 lavender = vec3(0.918, 0.894, 0.847);
-    vec3 violet = vec3(0.863, 0.835, 0.784);
-    vec3 deepViolet = vec3(0.941, 0.922, 0.882);
-    vec3 green = vec3(0.635, 0.769, 0.188);
-    vec3 darkViolet = vec3(0.918, 0.894, 0.847);
-    vec3 night = vec3(0.949, 0.933, 0.898);
+    // BOOKEASY HERO — deep navy, steel blue and silver.
+    vec3 sage = vec3(0.025, 0.040, 0.060);
+    vec3 softLavender = vec3(0.62, 0.70, 0.80);
+    vec3 lavender = vec3(0.30, 0.40, 0.53);
+    vec3 violet = vec3(0.68, 0.75, 0.85);
+    vec3 deepViolet = vec3(0.075, 0.115, 0.165);
+    vec3 green = vec3(0.32, 0.43, 0.58);
+    vec3 darkViolet = vec3(0.11, 0.16, 0.23);
+    vec3 night = vec3(0.035, 0.055, 0.080);
     float field = clamp(0.5 + wave * 0.30 + wave2 * 0.18 + vHeight * 0.08, 0.0, 1.0);
     vec3 dayColor = mix(sage, mix(sage, softLavender, 0.20), field);
     dayColor = mix(dayColor, deepViolet, max(0.0, -wave2) * 0.04);
@@ -55,7 +55,7 @@ const fragmentShader = `
     nightColor = mix(nightColor, lavender, max(0.0, wave2) * 0.12);
     vec3 color = mix(dayColor, nightColor, uTone);
 
-    // Three gently drifting translucent lavender bubbles
+    // Three gently drifting translucent mint energy bubbles
     float bubbleTime = uTime * 0.10;
     float bubbleField = 0.0;
 
@@ -80,15 +80,15 @@ const fragmentShader = `
       0.070
     );
 
-    // Pale lilac body and soft white reflections
-    color += vec3(0.72, 0.62, 0.86) * bubbleField * 0.16;
-    color += vec3(0.99, 0.97, 1.00) * bubbleField * 0.045;
+    // Mint glass bubbles with subtle cyan and gold reflections.
+    color += vec3(0.58, 0.70, 0.86) * bubbleField * 0.22;
+    color += vec3(0.78, 0.84, 0.92) * bubbleField * 0.075;
     float flow = ribbon(uv, 0.30, uTime * 0.18, 58.0);
     flow += ribbon(uv, 0.49, uTime * 0.14 + 1.8, 84.0) * 0.75;
     flow += ribbon(uv, 0.72, uTime * 0.12 + 3.5, 110.0) * 0.5;
-    // Soft ivory ribbons and neutral highlights.
-    color += flow * vec3(0.035, 0.032, 0.026);
-    color += light * vec3(0.035, 0.032, 0.026);
+    // Soft emerald ribbons and restrained golden highlights.
+    color += flow * vec3(0.075, 0.12, 0.19);
+    color += light * vec3(0.12, 0.17, 0.25);
     float particles = 0.0;
     for (int index = 0; index < PARTICLE_COUNT; index++) {
       float seed = float(index);
@@ -143,7 +143,7 @@ export function startAmbientScene(canvas) {
       ));
     }
     const strandGeometry = new THREE.BufferGeometry().setFromPoints(points);
-    const strandMaterial = new THREE.LineBasicMaterial({ color: 0x9dbb83, transparent: true, opacity: .34, depthWrite: false });
+    const strandMaterial = new THREE.LineBasicMaterial({ color: 0x9EADC1, transparent: true, opacity: .34, depthWrite: false });
     floatingGeometries.push(strandGeometry);
     floatingMaterials.push(strandMaterial);
     floating.add(new THREE.Line(strandGeometry, strandMaterial));
@@ -164,6 +164,8 @@ export function startAmbientScene(canvas) {
   floatingMaterials.push(particleMaterial);
   floating.add(new THREE.Points(particleGeometry, particleMaterial));
   scene.add(floating);
+
+  // Shared neutral ambient scene — no profession-specific objects.
 
   let frame = 0;
   let timer = 0;
@@ -208,6 +210,7 @@ export function startAmbientScene(canvas) {
     floating.rotation.z = Math.sin(elapsed * .08) * .04;
     floating.position.x = material.uniforms.uPointer.value.x * .06;
     floating.position.y = Math.sin(elapsed * .12) * .025 - material.uniforms.uPointer.value.y * .04;
+
     try {
       renderer.render(scene, camera);
       timer = window.setTimeout(() => {

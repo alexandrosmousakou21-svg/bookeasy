@@ -1,0 +1,206 @@
+
+/* BOOKEASY AURORA */
+:root {
+  --aurora-bg: #101820;
+  --aurora-primary: #00E5C3;
+  --aurora-surface: #182630;
+  --aurora-surface-2: #213440;
+  --aurora-text: #F4F7FA;
+  --aurora-muted: #A7BAC5;
+  --aurora-coral: #FF6B6B;
+  --aurora-blue: #6577FF;
+  --aurora-border: rgba(167,186,197,.16);
+}
+html, body {
+  background: var(--aurora-bg);
+  color: var(--aurora-text);
+}
+#root {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(0,229,195,.10), transparent 42%),
+    radial-gradient(ellipse at 100% 100%, rgba(101,119,255,.12), transparent 42%),
+    var(--aurora-bg);
+  color: var(--aurora-text);
+}
+input, textarea, select {
+  background: var(--aurora-surface) !important;
+  color: var(--aurora-text) !important;
+  border-color: var(--aurora-border) !important;
+}
+input:focus, textarea:focus, select:focus {
+  border-color: var(--aurora-primary) !important;
+  box-shadow: 0 0 0 3px rgba(0,229,195,.12) !important;
+}
+::selection {
+  color: var(--aurora-bg);
+  background: var(--aurora-primary);
+}
+
+/* AURORA — LIVING BACKGROUND */
+#root {
+  background:
+    linear-gradient(rgba(0,229,195,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,229,195,.025) 1px, transparent 1px),
+    radial-gradient(ellipse at 10% 10%, rgba(0,229,195,.14), transparent 40%),
+    radial-gradient(ellipse at 90% 80%, rgba(101,119,255,.16), transparent 42%),
+    #101820 !important;
+  background-size: 34px 34px, 34px 34px, 180% 180%, 180% 180%, auto !important;
+  animation: aurora-background-shift 20s ease-in-out infinite alternate;
+  overflow-x: hidden;
+}
+
+@keyframes aurora-background-shift {
+  0% { background-position: 0 0, 0 0, 0% 0%, 100% 100%, center; }
+  100% { background-position: 16px 16px, 16px 16px, 100% 40%, 0% 60%, center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #root { animation: none !important; }
+}
+
+/* AURORA — BUTTON SYSTEM */
+button,
+[role="button"],
+a.button,
+.btn {
+  transition:
+    transform .22s ease,
+    box-shadow .22s ease,
+    border-color .22s ease,
+    background .22s ease !important;
+}
+
+button:hover,
+[role="button"]:hover,
+a.button:hover,
+.btn:hover {
+  transform: translateY(-2px);
+  border-color: rgba(0,229,195,.55) !important;
+}
+
+button:active,
+[role="button"]:active,
+a.button:active,
+.btn:active {
+  transform: scale(.97);
+}
+
+button:focus-visible,
+[role="button"]:focus-visible,
+a:focus-visible {
+  outline: 2px solid #00E5C3 !important;
+  outline-offset: 3px;
+}
+
+button[class*="primary"],
+button[type="submit"],
+.btn-primary {
+  background: linear-gradient(120deg, #00E5C3, #65CFFF) !important;
+  color: #101820 !important;
+  border: 0 !important;
+  box-shadow: 0 5px 25px rgba(0,229,195,.16);
+}
+
+button[class*="primary"]:hover,
+button[type="submit"]:hover,
+.btn-primary:hover {
+  box-shadow: 0 8px 32px rgba(0,229,195,.3);
+  filter: brightness(1.05);
+}
+
+/* AURORA — PREMIUM SURFACES */
+.card,
+[class*="card"],
+[class*="panel"],
+[class*="modal"],
+[class*="container-card"] {
+  border-color: rgba(167,186,197,.13);
+}
+
+[class*="card"],
+[class*="panel"] {
+  background-image: linear-gradient(
+    145deg,
+    rgba(255,255,255,.035),
+    transparent 55%
+  );
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+[class*="card"]:hover {
+  border-color: rgba(0,229,195,.25);
+}
+
+hr {
+  border-color: rgba(167,186,197,.12);
+}
+
+
+/* AURORA — AUTH & FORM INPUT POLISH */
+input, textarea, select {
+  min-height: 44px;
+  padding: 12px 15px !important;
+  border-radius: 14px !important;
+  background: linear-gradient(145deg, #182630, #15222b) !important;
+  border: 1px solid rgba(167,186,197,.16) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.025);
+  transition: border-color .2s ease, box-shadow .2s ease, background .2s ease !important;
+}
+
+input:hover, textarea:hover, select:hover {
+  border-color: rgba(0,229,195,.3) !important;
+}
+
+input:focus, textarea:focus, select:focus {
+  background: #1b2b35 !important;
+  border-color: #00E5C3 !important;
+  box-shadow: 0 0 0 3px rgba(0,229,195,.10),
+              0 0 22px rgba(0,229,195,.06) !important;
+}
+
+input::placeholder, textarea::placeholder {
+  color: #8299a6 !important;
+  opacity: 1;
+}
+
+
+/* AURORA — TYPOGRAPHY SYSTEM */
+#root h1 {
+  letter-spacing: -.045em;
+  line-height: 1.08;
+  font-weight: 800;
+}
+
+#root h2 {
+  letter-spacing: -.035em;
+  line-height: 1.15;
+  font-weight: 750;
+}
+
+#root h3 {
+  letter-spacing: -.02em;
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+#root p {
+  line-height: 1.65;
+}
+
+#root small,
+#root [class*="muted"],
+#root [class*="subtitle"] {
+  color: #A7BAC5;
+}
+
+@media (max-width: 640px) {
+  #root h1 {
+    letter-spacing: -.035em;
+    line-height: 1.1;
+  }
+  #root h2 {
+    letter-spacing: -.025em;
+  }
+}

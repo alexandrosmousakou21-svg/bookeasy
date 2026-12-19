@@ -1,0 +1,512 @@
+/* BOOKEASY SIGNATURE — PROFESSIONAL DASHBOARD */
+
+#root .experience-content {
+  --be-signature-ink: #26323F;
+  --be-signature-navy: #26394E;
+  --be-signature-muted: #8797A7;
+  --be-signature-border: #E1E6EF;
+  --be-signature-bg: #F4F6F9;
+  --be-signature-white: #FFFFFF;
+  --be-signature-accent: #526D88;
+  --be-signature-shadow: 0 8px 28px rgba(38, 50, 63, .055);
+}
+
+#root .experience-content .app-shell {
+  color: var(--be-signature-ink) !important;
+  background: var(--be-signature-bg) !important;
+  min-height: 100vh;
+}
+
+#root .experience-content .app-shell .sidebar {
+  color: #EAF0F6 !important;
+  background: linear-gradient(180deg, #26323F 0%, #202D3B 100%) !important;
+  border-right: 1px solid rgba(255,255,255,.07) !important;
+  box-shadow: 8px 0 30px rgba(24,38,52,.08) !important;
+}
+
+#root .experience-content .app-shell .sidebar :is(
+  .brand, .brand-text, .workspace-switcher,
+  .nav-caption, .sidebar-footer, small
+) {
+  color: #C4CED9 !important;
+}
+
+#root .experience-content .app-shell .sidebar .brand-mark {
+  color: #26323F !important;
+  background: linear-gradient(145deg, #FFFFFF, #DCE5EF) !important;
+  box-shadow: none !important;
+}
+
+#root .experience-content .app-shell .nav-item {
+  color: #C4CED9 !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: 11px !important;
+}
+
+#root .experience-content .app-shell .nav-item:hover {
+  color: #FFFFFF !important;
+  background: rgba(255,255,255,.075) !important;
+  border-color: rgba(255,255,255,.08) !important;
+}
+
+#root .experience-content .app-shell .nav-item.active {
+  color: #FFFFFF !important;
+  background: rgba(210,225,241,.15) !important;
+  border-color: rgba(210,225,241,.13) !important;
+  box-shadow: inset 3px 0 #AFC4DA !important;
+}
+
+#root .experience-content .app-shell .nav-item.active::before {
+  background: #AFC4DA !important;
+  box-shadow: none !important;
+}
+
+#root .experience-content .app-shell .nav-item b {
+  color: #26323F !important;
+  background: #DCE5EF !important;
+}
+
+#root .experience-content .app-shell .sidebar :is(
+  button, a
+):focus-visible {
+  outline: 2px solid #C4D5E7 !important;
+  outline-offset: 3px;
+}
+
+#root .experience-content .app-shell .main-content {
+  color: var(--be-signature-ink) !important;
+  background: var(--be-signature-bg) !important;
+  min-width: 0;
+}
+
+#root .experience-content .app-shell .topbar {
+  color: var(--be-signature-ink) !important;
+  background: rgba(255,255,255,.92) !important;
+  border-bottom: 1px solid var(--be-signature-border) !important;
+  box-shadow: 0 3px 16px rgba(38,50,63,.035) !important;
+  backdrop-filter: blur(18px);
+}
+
+#root .experience-content .app-shell .topbar :is(
+  button, a, span, p
+) {
+  color: inherit;
+}
+
+#root .experience-content .app-shell .content {
+  color: var(--be-signature-ink) !important;
+  background: transparent !important;
+}
+
+#root .experience-content .app-shell :is(
+  .page-header h1,
+  .page-header h2,
+  .panel-heading h2,
+  .section-heading h2,
+  h1, h2, h3, h4
+) {
+  color: var(--be-signature-ink) !important;
+}
+
+#root .experience-content .app-shell :is(
+  .page-header p,
+  .muted, .description, .eyebrow,
+  .connection-dot, .breadcrumbs
+) {
+  color: #718196 !important;
+}
+
+#root .experience-content .app-shell :is(
+  .panel, .stat-card, .dashboard-card,
+  .glass-card, .table-panel, .calendar-card,
+  .calendar-panel, .settings-panel,
+  .subscription-panel, .support-panel,
+  .professional-card, .professional-ai-card,
+  .service-card, .staff-card, .customer-card,
+  .customer-section-card, .customer-profile-panel,
+  .booking-card, .form-panel, .weekly-activity,
+  .empty-state
+) {
+  color: var(--be-signature-ink) !important;
+  background: #FFFFFF !important;
+  border: 1px solid var(--be-signature-border) !important;
+  border-radius: 16px;
+  box-shadow: var(--be-signature-shadow) !important;
+  backdrop-filter: none !important;
+}
+
+#root .experience-content .app-shell :is(
+  .panel, .stat-card, .dashboard-card,
+  .service-card, .staff-card, .customer-card,
+  .booking-card
+) :is(h1, h2, h3, h4, strong, b) {
+  color: var(--be-signature-ink) !important;
+}
+
+#root .experience-content .app-shell :is(
+  input:not([type="checkbox"]):not([type="radio"]),
+  select, textarea
+) {
+  color: var(--be-signature-ink) !important;
+  background: #FFFFFF !important;
+  border: 1px solid #D7DFE9 !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+
+#root .experience-content .app-shell :is(
+  input, select, textarea
+):focus {
+  border-color: #8797A7 !important;
+  box-shadow: 0 0 0 3px rgba(135,151,167,.15) !important;
+}
+
+#root .experience-content .app-shell :is(
+  input, select, textarea
+)::placeholder {
+  color: #9AA7B5 !important;
+}
+
+#root .experience-content .app-shell .primary-button {
+  color: #FFFFFF !important;
+  background: linear-gradient(135deg, #26394E, #405B77) !important;
+  border: 1px solid transparent !important;
+  box-shadow: 0 5px 14px rgba(38,57,78,.15) !important;
+}
+
+#root .experience-content .app-shell .primary-button:hover {
+  background: linear-gradient(135deg, #30475F, #526D88) !important;
+}
+
+#root .experience-content .app-shell .outline-button {
+  color: #35485D !important;
+  background: #FFFFFF !important;
+  border: 1px solid #D7DFE9 !important;
+}
+
+#root .experience-content .app-shell .icon-button {
+  color: #526579 !important;
+  background: #FFFFFF !important;
+  border: 1px solid var(--be-signature-border) !important;
+}
+
+#root .experience-content .app-shell .connection-dot i {
+  background: #6C9B83 !important;
+  box-shadow: 0 0 8px rgba(108,155,131,.25);
+}
+
+#root .experience-content .app-shell .tab-bar {
+  background: rgba(255,255,255,.97) !important;
+  border-top: 1px solid var(--be-signature-border) !important;
+  backdrop-filter: blur(16px);
+}
+
+#root .experience-content .app-shell .tab-item {
+  color: #718196 !important;
+}
+
+#root .experience-content .app-shell .tab-item.active {
+  color: #26394E !important;
+}
+
+@media (max-width: 800px) {
+  #root .experience-content .app-shell .sidebar {
+    box-shadow: 16px 0 40px rgba(15,27,40,.22) !important;
+  }
+
+  #root .experience-content .app-shell .content {
+    padding-bottom: 90px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #root .experience-content .app-shell *,
+  #root .experience-content .app-shell *::before,
+  #root .experience-content .app-shell *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+
+/* BOOKEASY DASHBOARD — FINAL CONSISTENT NAVY OVERRIDES */
+#root .experience-content .app-shell {
+  color: #26323F !important;
+  background: #F4F6F9 !important;
+}
+
+/* All dashboard text uses the BookEasy ink/navy palette. */
+#root .experience-content .app-shell :is(
+  h1,h2,h3,h4,h5,p,span,strong,b,small,label,a,button,
+  th,td,li,time,summary,dt,dd
+) {
+  color: #26323F !important;
+}
+
+/* Consistent light workspace, including the sidebar. */
+#root .experience-content .app-shell .sidebar {
+  color: #26323F !important;
+  background: #FFFFFF !important;
+  border-right: 1px solid #E1E6EF !important;
+  box-shadow: 4px 0 24px rgba(38,50,63,.045) !important;
+}
+
+#root .experience-content .app-shell .sidebar :is(
+  .brand,.brand-text,.workspace-switcher,.nav-caption,
+  .sidebar-footer,small,.nav-item,.nav-item.active
+) {
+  color: #26323F !important;
+}
+
+#root .experience-content .app-shell .nav-item.active {
+  background: #E1E6EF !important;
+  border-color: #D5DEE8 !important;
+  box-shadow: inset 3px 0 #26394E !important;
+}
+
+/* All main dashboard surfaces share one white card treatment. */
+#root .experience-content .app-shell :is(
+  .panel,.stat-card,.dashboard-card,.glass-card,.table-panel,
+  .calendar-card,.calendar-panel,.settings-panel,
+  .subscription-panel,.support-panel,.professional-card,
+  .professional-ai-card,.service-card,.staff-card,.customer-card,
+  .customer-section-card,.customer-profile-panel,.booking-card,
+  .form-panel,.weekly-activity,.empty-state,
+  .link-banner,.available-banner
+) {
+  color: #26323F !important;
+  background: #FFFFFF !important;
+  border: 1px solid #E1E6EF !important;
+  border-radius: 16px !important;
+  box-shadow: 0 8px 28px rgba(38,50,63,.055) !important;
+  backdrop-filter: none !important;
+}
+
+/* Share-link banner and availability banner use the same visual language. */
+#root .experience-content .app-shell :is(
+  .link-banner,.available-banner
+) :is(h1,h2,h3,h4,p,span,strong,b,small,div,a) {
+  color: #26323F !important;
+}
+
+#root .experience-content .app-shell .link-art {
+  color: #26323F !important;
+  background: #E1E6EF !important;
+  border: 1px solid #D5DEE8 !important;
+}
+
+#root .experience-content .app-shell .booking-url {
+  color: #26323F !important;
+  background: #F4F6F9 !important;
+  border: 1px solid #E1E6EF !important;
+}
+
+/* White controls with dark lettering. */
+#root .experience-content .app-shell :is(
+  .primary-button,.outline-button,.icon-button
+) {
+  color: #26323F !important;
+  background: #FFFFFF !important;
+  border: 1px solid #D5DEE8 !important;
+  box-shadow: none !important;
+}
+
+#root .experience-content .app-shell :is(
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,textarea
+) {
+  color: #26323F !important;
+  background: #FFFFFF !important;
+  border: 1px solid #D5DEE8 !important;
+}
+
+#root .experience-content .app-shell :is(input,select,textarea)::placeholder {
+  color: #8797A7 !important;
+}
+
+#root .experience-content .app-shell :is(
+  .muted,.description,.eyebrow,.page-header p,
+  .panel-heading p,.connection-dot,.breadcrumbs
+) {
+  color: #526579 !important;
+}
+
+
+
+/* BOOKEASY — HIGH CONTRAST NAVY ACTIONS AND BANNERS */
+#root .experience-content .app-shell :is(
+  .primary-button,
+  .outline-button,
+  .quick-action,
+  .public-link,
+  .connection-dot
+) {
+  color: #FFFFFF !important;
+  background: #26323F !important;
+  border: 1px solid #26323F !important;
+  box-shadow: none !important;
+}
+
+#root .experience-content .app-shell :is(
+  .primary-button,
+  .outline-button,
+  .quick-action,
+  .public-link
+) :is(span,strong,b,small,svg) {
+  color: #FFFFFF !important;
+  stroke: currentColor;
+}
+
+#root .experience-content .app-shell :is(
+  .primary-button,
+  .outline-button,
+  .quick-action,
+  .public-link
+):hover {
+  color: #FFFFFF !important;
+  background: #40546B !important;
+  border-color: #40546B !important;
+}
+
+#root .experience-content .app-shell .connection-dot {
+  border-radius: 999px !important;
+}
+
+#root .experience-content .app-shell .connection-dot i {
+  background: #FFFFFF !important;
+  box-shadow: 0 0 8px rgba(255,255,255,.35) !important;
+}
+
+#root .experience-content .app-shell :is(
+  .link-banner,
+  .available-banner
+) {
+  color: #FFFFFF !important;
+  background: #26323F !important;
+  border: 1px solid #26323F !important;
+  box-shadow: 0 8px 24px rgba(38,50,63,.16) !important;
+}
+
+#root .experience-content .app-shell :is(
+  .link-banner,
+  .available-banner
+) :is(h1,h2,h3,h4,p,span,strong,b,small,label,a,button,svg) {
+  color: #FFFFFF !important;
+  stroke: currentColor;
+}
+
+#root .experience-content .app-shell .link-art {
+  color: #FFFFFF !important;
+  background: #40546B !important;
+  border-color: #64788E !important;
+}
+
+#root .experience-content .app-shell .booking-url {
+  color: #FFFFFF !important;
+  background: #40546B !important;
+  border: 1px solid #64788E !important;
+}
+
+#root .experience-content .app-shell :is(
+  .link-banner,
+  .available-banner
+) .outline-button {
+  color: #FFFFFF !important;
+  background: #40546B !important;
+  border-color: #64788E !important;
+}
+
+
+/* BOOKEASY — GLOBAL NAVY HIGH-CONTRAST DASHBOARD THEME */
+/* Εφαρμόζεται σε όλες τις εσωτερικές σελίδες του χώρου εργασίας. */
+
+#root .experience-content .app-shell :is(
+  .primary-button,
+  .outline-button,
+  .icon-button,
+  .quick-action,
+  .public-link,
+  .mini-action,
+  .notification-action,
+  .text-link,
+  .nav-item.active,
+  .tab-item.active,
+  .connection-dot
+) {
+  color: #FFFFFF !important;
+  background: #26323F !important;
+  border: 1px solid #26323F !important;
+  box-shadow: none !important;
+}
+
+#root .experience-content .app-shell :is(
+  .primary-button,
+  .outline-button,
+  .icon-button,
+  .quick-action,
+  .public-link,
+  .mini-action,
+  .notification-action,
+  .text-link,
+  .nav-item.active,
+  .tab-item.active
+) :is(span,strong,b,small,svg,path) {
+  color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+}
+
+#root .experience-content .app-shell :is(
+  .primary-button,
+  .outline-button,
+  .icon-button,
+  .quick-action,
+  .public-link,
+  .mini-action,
+  .notification-action,
+  .text-link,
+  .nav-item.active,
+  .tab-item.active
+):hover:not(:disabled) {
+  color: #FFFFFF !important;
+  background: #40546B !important;
+  border-color: #40546B !important;
+}
+
+#root .experience-content .app-shell :is(
+  .link-banner,
+  .available-banner
+) {
+  color: #FFFFFF !important;
+  background: #26323F !important;
+  border: 1px solid #26323F !important;
+}
+
+#root .experience-content .app-shell :is(
+  .link-banner,
+  .available-banner
+) :is(h1,h2,h3,h4,p,span,strong,b,small,label,a,button,svg) {
+  color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+}
+
+#root .experience-content .app-shell :is(
+  .link-banner,
+  .available-banner
+) .link-art,
+#root .experience-content .app-shell .booking-url {
+  color: #FFFFFF !important;
+  background: #40546B !important;
+  border: 1px solid #64788E !important;
+}
+
+#root .experience-content .app-shell .connection-dot i {
+  background: #FFFFFF !important;
+  box-shadow: 0 0 8px rgba(255,255,255,.35) !important;
+}
+
+#root .experience-content .app-shell :is(
+  button, a
+):disabled {
+  opacity: .55;
+}

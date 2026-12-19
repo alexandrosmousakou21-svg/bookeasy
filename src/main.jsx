@@ -10,6 +10,9 @@ import './styles.css'
 import './functional.css'
 import './customer.css'
 import './brand.css'
+import './bookeasy-home-concept.css'
+import './bookeasy-universe.css'
+import './bookeasy-green-universe.css'
 import { UiProvider } from './ui'
 
 window.addEventListener('error', (event) => {
@@ -61,3 +64,14 @@ if ('serviceWorker' in navigator) {
 }
 import "./hybrid-future.css";
 import "./premium-theme.css";
+import "./bookeasy-aurora.css";
+
+import "./bookeasy-global-2100.css";
+import "./bookeasy-auth-signature.css";
+
+import "./bookeasy-home-signature.css";
+
+import './bookeasy-hero-unified.css'
+import "./bookeasy-dashboard-signature.css";
+
+import "./bookeasy-hero-app-theme.css";

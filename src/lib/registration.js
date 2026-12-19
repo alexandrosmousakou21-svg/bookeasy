@@ -3,6 +3,10 @@ export function validateRegistration({
   email,
   password,
   businessName,
+  businessCategory,
+  businessAddress,
+  businessCity,
+  businessPhone,
   fullName,
   phone,
   confirmPassword,
@@ -16,8 +20,22 @@ export function validateRegistration({
   if (confirmPassword !== undefined && password !== confirmPassword) {
     return "Οι κωδικοί πρόσβασης δεν ταιριάζουν.";
   }
-  if (accountType === "professional" && String(businessName || "").trim().length < 2) {
-    return "Το όνομα της επιχείρησης πρέπει να περιέχει τουλάχιστον 2 χαρακτήρες.";
+  if (accountType === "professional") {
+    if (String(businessName || "").trim().length < 2) {
+      return "Το όνομα της επιχείρησης πρέπει να περιέχει τουλάχιστον 2 χαρακτήρες.";
+    }
+    if (String(businessCategory || "").trim().length < 2) {
+      return "Συμπληρώστε το επάγγελμα ή την ειδικότητά σας.";
+    }
+    if (String(businessAddress || "").trim().length < 4) {
+      return "Συμπληρώστε την πλήρη διεύθυνση της επιχείρησης.";
+    }
+    if (String(businessCity || "").trim().length < 2) {
+      return "Συμπληρώστε την πόλη της επιχείρησης.";
+    }
+    if (String(businessPhone || "").trim().length < 5) {
+      return "Συμπληρώστε ένα έγκυρο τηλέφωνο επιχείρησης.";
+    }
   }
   if (accountType === "customer") {
     if (String(fullName || "").trim().length < 2) {
@@ -113,9 +131,11 @@ export async function ensureProfessionalBusiness(supabase, user, slugify) {
         owner_id: user.id,
         name,
         slug,
-        description: "",
-        address: "",
-        phone: "",
+        description: String(user.user_metadata?.business_description || "").trim(),
+        address: String(user.user_metadata?.business_address || "").trim(),
+        phone: String(user.user_metadata?.business_phone || "").trim(),
+        city: String(user.user_metadata?.business_city || "").trim(),
+        category: String(user.user_metadata?.business_category || "").trim(),
       })
       .select("id,slug")
       .maybeSingle();

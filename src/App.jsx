@@ -1,4 +1,3 @@
-import './premium-theme.css'
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import {
   Link,
@@ -56,6 +55,7 @@ import { supabaseErrorMessage } from "./lib/errorMessages";
 import { matchesBusinessQuery } from "./lib/directorySearch";
 import WeeklyActivity, { AnimatedNumber } from "./WeeklyActivity";
 import { EmptyState, Skeleton, StatusDot, useConfirm, useToast } from "./ui";
+import BookEasyLanding from "./BookEasyLanding";
 
 const statusLabels = {
   booked: "Νέα κράτηση",
@@ -102,6 +102,14 @@ function decodeVapidPublicKey(value) {
   return Uint8Array.from(atob(padded), (character) => character.charCodeAt(0));
 }
 const errorText = supabaseErrorMessage;
+const authDiagnostic = (error) => {
+  const code = String(error?.code || "NO_CODE").slice(0, 60);
+  const message = String(error?.message || "Unknown error")
+    .replace(/Bearer\s+\S+/gi, "Bearer [hidden]")
+    .replace(/password\s*[:=]\s*\S+/gi, "password=[hidden]")
+    .slice(0, 220);
+  return `${code}: ${message}`;
+};
 const slugify = (value) => {
   const greekMap = {
     ά: "a",
@@ -358,8 +366,11 @@ function App() {
     <Suspense fallback={<Loading />}>
     <Routes>
       <Route path="/" element={<RouteBoundary><HomePage business={business} user={auth.user} /></RouteBoundary>} />
+      <Route path="/professional" element={<RouteBoundary><ProfessionalAccessPage /></RouteBoundary>} />
       <Route path="/login" element={<RouteBoundary><AuthPage mode="login" /></RouteBoundary>} />
       <Route path="/register" element={<RouteBoundary><AuthPage mode="register" /></RouteBoundary>} />
+      <Route path="/forgot-password" element={<RouteBoundary><AuthPage mode="recovery" /></RouteBoundary>} />
+      <Route path="/reset-password" element={<RouteBoundary><ResetPasswordPage /></RouteBoundary>} />
       <Route path="/customer" element={<RouteBoundary><CustomerHome /></RouteBoundary>} />
       <Route
         path="/customer-login"
@@ -395,125 +406,24 @@ function App() {
     </Suspense>
   );
 }
-function HomePage({ business, user }) {
-  const [authModal, setAuthModal] = useState(null);
+function HomePage() {
+  return <BookEasyLanding />;
+}
 
-  const previewAppointments = [
-    { time: "09:00", name: "Μαρία Κ.", service: "Κούρεμα", duration: "30′", color: "mint" },
-    { time: "10:00", name: "Νίκος Π.", service: "Περιποίηση", duration: "45′", color: "gold" },
-    { time: "11:30", name: "Ελένη Δ.", service: "Κούρεμα & styling", duration: "60′", color: "sage" },
-    { time: "13:00", name: "Γιώργος Μ.", service: "Ραντεβού", duration: "30′", color: "mint" },
-  ];
-
+function ProfessionalAccessPage() {
   return (
-    <div className="home-layout home-premium-minimal">
-      <header className="home-header">
-        <Link className="brand light home-brand" to="/" aria-label="BookEasy αρχική">
-          <span className="brand-mark">B</span>
-          <span>book<span>easy</span></span>
-        </Link>
-
-        <div className="home-header-actions">
-          <button type="button" className="home-login" onClick={() => setAuthModal("login")}>
-            Σύνδεση
-          </button>
-          <button type="button" className="home-nav-cta" onClick={() => setAuthModal("register")}>
-            Για επαγγελματίες <ArrowUpRight size={15} />
-          </button>
+    <main className="professional-access-page">
+      <section className="professional-access-card">
+        <span className="eyebrow">BOOKEASY PROFESSIONAL</span>
+        <h1>Ο δικός σου επαγγελματικός χώρος.</h1>
+        <p>Συνδέσου στον λογαριασμό σου ή δημιούργησε την επιχείρησή σου στο BookEasy.</p>
+        <div className="professional-access-actions">
+          <Link className="primary-button" to="/login">Σύνδεση</Link>
+          <Link className="outline-button" to="/register">Εγγραφή</Link>
         </div>
-      </header>
-
-      <main className="home-minimal-main home-showcase">
-        <section className="home-hero" aria-labelledby="home-title">
-          <div className="home-hero-copy">
-            <span className="home-kicker">
-              <span /> BOOKEASY · YOUR TIME, YOUR BUSINESS
-            </span>
-            <h1 id="home-title">
-              Τα ραντεβού σου,<br />
-              <em>πιο εύκολα από ποτέ.</em>
-            </h1>
-            <p>
-              Όλα τα ραντεβού της επιχείρησής σου σε ένα σημείο.
-              Οργάνωσε το πρόγραμμά σου και άφησε τους πελάτες σου
-              να κλείνουν online, εύκολα και γρήγορα.
-            </p>
-            <div className="home-showcase-actions">
-              <button type="button" className="home-primary-cta" onClick={() => setAuthModal("register")}>
-                Ξεκίνα δωρεάν <ArrowUpRight size={16} />
-              </button>
-              <span><Check size={15} /> Απλή οργάνωση. Περισσότερος χρόνος.</span>
-            </div>
-          </div>
-
-          <div className="home-product-preview" aria-label="Προεπισκόπηση ημερολογίου BookEasy">
-            <div className="home-preview-topline">
-              <span className="home-preview-live"><i /> LIVE PREVIEW</span>
-              <span>BOOKEASY DASHBOARD</span>
-            </div>
-
-            <div className="home-preview-window">
-              <aside className="home-preview-sidebar">
-                <div className="home-preview-brand"><span>B</span> bookeasy</div>
-                <div className="home-preview-nav active"><CalendarDays size={15} /> Ημερολόγιο</div>
-                <div className="home-preview-nav"><Users size={15} /> Πελάτες</div>
-                <div className="home-preview-nav"><Clock3 size={15} /> Διαθεσιμότητα</div>
-                <div className="home-preview-sidebar-bottom">Ο χώρος εργασίας σου</div>
-              </aside>
-
-              <div className="home-preview-main">
-                <div className="home-preview-heading">
-                  <div>
-                    <span>Ο ΧΩΡΟΣ ΕΡΓΑΣΙΑΣ ΣΟΥ</span>
-                    <h3>Το πρόγραμμά σου</h3>
-                    <p>Μια καθαρή εικόνα της ημέρας σου.</p>
-                  </div>
-                  <div className="home-preview-avatar">B</div>
-                </div>
-
-                <div className="home-preview-stats">
-                  <div><span>Σημερινά ραντεβού</span><strong>08</strong><small>Στο πρόγραμμά σου</small></div>
-                  <div><span>Ολοκληρωμένα</span><strong>03</strong><small>Μέχρι στιγμής</small></div>
-                  <div><span>Επόμενο ραντεβού</span><strong>09:00</strong><small>Σε λίγο ξεκινά</small></div>
-                </div>
-
-                <div className="home-preview-calendar">
-                  <div className="home-preview-calendar-head">
-                    <div><strong>Εβδομαδιαίο πρόγραμμα</strong><small>Δευτέρα – Παρασκευή</small></div>
-                    <div className="home-preview-arrows"><span><ChevronLeft size={13} /></span><span><ChevronRight size={13} /></span></div>
-                  </div>
-                  <div className="home-preview-days">
-                    <span>ΩΡΑ</span><span>ΔΕΥ</span><span className="today">ΤΡΙ</span><span>ΤΕΤ</span><span>ΠΕΜ</span><span>ΠΑΡ</span>
-                  </div>
-                  <div className="home-preview-schedule">
-                    <div className="home-preview-times"><span>09:00</span><span>10:00</span><span>11:00</span><span>12:00</span><span>13:00</span></div>
-                    <div className="home-preview-events">
-                      {previewAppointments.map((item) => (
-                        <div className={`home-preview-event ${item.color}`} key={item.time}>
-                          <b>{item.time} · {item.name}</b>
-                          <span>{item.service}</span>
-                        </div>
-                      ))}
-                      <div className="home-preview-current-time"><i /> ΤΩΡΑ</div>
-                    </div>
-                  </div>
-                </div>
-                <div className="home-preview-footer"><span><i /> Το πρόγραμμά σου με μια ματιά</span><span>ΠΡΟΕΠΙΣΚΟΠΗΣΗ</span></div>
-              </div>
-            </div>
-            <div className="home-preview-caption">Ένα οργανωμένο πρόγραμμα. Όλα σε ένα μέρος.</div>
-          </div>
-        </section>
-      </main>
-
-      {authModal && (
-        <AuthModal
-          mode={authModal}
-          onClose={() => setAuthModal(null)}
-          onModeChange={setAuthModal}
-        />
-      )}
-    </div>
+        <Link className="professional-back-link" to="/">Επιστροφή στην αρχική</Link>
+      </section>
+    </main>
   );
 }
 function NavigateHome({ user }) {
@@ -659,7 +569,7 @@ function Dashboard({
       <aside id="dashboard-sidebar" className={`sidebar ${sidebarOpen ? "open" : ""}`}>
         <div className="sidebar-top">
           <Link className="brand" to="/dashboard">
-            <span className="brand-mark">B</span>
+            <span className="brand-mark"><img src="/icons/icon-512.svg" alt="" /></span>
             <span className="brand-text">
               book<span>easy</span>
             </span>
@@ -3634,7 +3544,7 @@ function AuthModal({ mode, onClose, onModeChange }) {
     <div className="home-auth-backdrop" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
       <section ref={dialogRef} className="home-auth-modal" role="dialog" aria-modal="true" aria-labelledby="home-auth-title">
         <div className="home-auth-modal-heading">
-          <span className="home-auth-modal-mark">B</span>
+          <span className="home-auth-modal-mark"><img src="/icons/icon-512.svg" alt="" /></span>
           <span id="home-auth-title">{mode === "login" ? "Σύνδεση επαγγελματία" : "Εγγραφή επαγγελματία"}</span>
           <button type="button" className="home-auth-close" aria-label="Κλείσιμο παραθύρου" onClick={onClose}>
             <X size={18} />
@@ -3651,6 +3561,72 @@ function AuthModal({ mode, onClose, onModeChange }) {
   );
 }
 
+
+function ResetPasswordPage() {
+  const navigate = useNavigate();
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const submit = async (event) => {
+    event.preventDefault();
+    if (loading) return;
+    if (password.length < 6) {
+      setMessage("Ο κωδικός πρέπει να έχει τουλάχιστον 6 χαρακτήρες.");
+      return;
+    }
+    if (password !== confirmPassword) {
+      setMessage("Οι κωδικοί δεν ταιριάζουν.");
+      return;
+    }
+    if (!supabase) {
+      setMessage(SUPABASE_CONFIG_ERROR);
+      return;
+    }
+    setLoading(true);
+    setMessage("");
+    try {
+      const { error } = await supabase.auth.updateUser({ password });
+      if (error) throw error;
+      setMessage("Ο κωδικός άλλαξε επιτυχώς. Μπορείτε τώρα να συνδεθείτε.");
+      setTimeout(() => navigate("/login", { replace: true }), 1800);
+    } catch (error) {
+      setMessage(errorText(error) || "Δεν ήταν δυνατή η αλλαγή κωδικού. Ζητήστε νέο σύνδεσμο.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <main className="auth-layout">
+      <section className="auth-form-wrap">
+        <form className="auth-form" onSubmit={submit}>
+          <span className="eyebrow">BOOKEASY ACCOUNT SECURITY</span>
+          <h2>Νέος κωδικός πρόσβασης</h2>
+          <p>Ορίστε τον νέο κωδικό του λογαριασμού σας.</p>
+          <Notice message={message} />
+          <label>
+            Νέος κωδικός
+            <input type="password" autoComplete="new-password"
+              minLength="6" required value={password}
+              onChange={(e) => setPassword(e.target.value)} />
+          </label>
+          <label>
+            Επιβεβαίωση κωδικού
+            <input type="password" autoComplete="new-password"
+              minLength="6" required value={confirmPassword}
+              onChange={(e) => setConfirmPassword(e.target.value)} />
+          </label>
+          <button className="primary-button full" disabled={loading}>
+            {loading ? "Αποθήκευση..." : "Αλλαγή κωδικού"}
+          </button>
+        </form>
+      </section>
+    </main>
+  );
+}
+
 function AuthPage({ mode, customer = false, modal = false, onModeChange, onAuthenticated }) {
   const navigate = useNavigate();
   const [error, setError] = useState("");
@@ -3659,6 +3635,11 @@ function AuthPage({ mode, customer = false, modal = false, onModeChange, onAuthe
     email: "",
     password: "",
     businessName: "",
+    businessCategory: "",
+    businessAddress: "",
+    businessCity: "",
+    businessPhone: "",
+    businessDescription: "",
   });
   const submit = async (event) => {
     event.preventDefault();
@@ -3671,6 +3652,10 @@ function AuthPage({ mode, customer = false, modal = false, onModeChange, onAuthe
         email: form.email,
         password: form.password,
         businessName: form.businessName,
+        businessCategory: form.businessCategory,
+        businessAddress: form.businessAddress,
+        businessCity: form.businessCity,
+        businessPhone: form.businessPhone,
       });
       if (validationError) {
         setError(validationError);
@@ -3684,10 +3669,23 @@ function AuthPage({ mode, customer = false, modal = false, onModeChange, onAuthe
         setError(SUPABASE_CONFIG_ERROR);
         return;
       }
+      if (mode === "recovery") {
+        const { error: recoveryError } =
+          await supabase.auth.resetPasswordForEmail(form.email, {
+            redirectTo: `${window.location.origin}/reset-password`,
+          });
+        if (recoveryError) {
+          setError(errorText(recoveryError));
+        } else {
+          setError("Αν υπάρχει λογαριασμός με αυτό το email, θα λάβετε σύνδεσμο επαναφοράς κωδικού.");
+        }
+        return;
+      }
+
       const result =
         mode === "login"
           ? await supabase.auth.signInWithPassword({
-              email: form.email,
+              email: form.email.trim().toLowerCase(),
               password: form.password,
             })
           : await supabase.auth.signUp({
@@ -3697,11 +3695,16 @@ function AuthPage({ mode, customer = false, modal = false, onModeChange, onAuthe
                 data: {
                   account_type: "professional",
                   business_name: form.businessName.trim(),
+                  business_category: form.businessCategory.trim(),
+                  business_address: form.businessAddress.trim(),
+                  business_city: form.businessCity.trim(),
+                  business_phone: form.businessPhone.trim(),
+                  business_description: form.businessDescription.trim(),
                 },
               },
             });
       if (result.error) {
-        setError(registrationAuthError(result.error) || errorText(result.error));
+        setError(`${registrationAuthError(result.error) || errorText(result.error)} [${authDiagnostic(result.error)}]`);
         return;
       }
       authenticated = Boolean(result.data.user);
@@ -3725,9 +3728,9 @@ function AuthPage({ mode, customer = false, modal = false, onModeChange, onAuthe
         feature: "professional-authentication",
         operation: mode,
       });
-      setError(authenticated
-        ? "Η σύνδεση ολοκληρώθηκε, αλλά δεν δημιουργήθηκε ο επαγγελματικός χώρος. Συνδεθείτε ξανά για να επαναλάβετε την προσπάθεια."
-        : "Δεν ήταν δυνατή η ολοκλήρωση της σύνδεσης. Ελέγξτε τα στοιχεία σας και δοκιμάστε ξανά.");
+      setError(`${authenticated
+        ? "Η σύνδεση ολοκληρώθηκε, αλλά δεν δημιουργήθηκε ο επαγγελματικός χώρος."
+        : "Δεν ήταν δυνατή η ολοκλήρωση της σύνδεσης."} [${authDiagnostic(requestError)}]`);
     } finally {
       setLoading(false);
     }
@@ -3737,7 +3740,7 @@ function AuthPage({ mode, customer = false, modal = false, onModeChange, onAuthe
     <div className={`auth-layout${modal ? " home-auth-layout" : ""}`}>
       <div className="auth-aside">
         <div className="auth-brand-row"><Link className="brand light" to="/">
-          <span className="brand-mark">B</span>
+          <span className="brand-mark"><img src="/icons/icon-512.svg" alt="" /></span>
           <span>
             book<span>easy</span>
           </span>
@@ -3759,32 +3762,84 @@ function AuthPage({ mode, customer = false, modal = false, onModeChange, onAuthe
       <div className="auth-form-wrap">
         <form className="auth-form" onSubmit={submit}>
           <span className="eyebrow">
-            {mode === "login" ? "ΚΑΛΩΣ ΗΡΘΑΤΕ ΠΙΣΩ" : "ΞΕΚΙΝΗΣΤΕ ΔΩΡΕΑΝ"}
+            {mode === "login" ? "ΚΑΛΩΣ ΗΡΘΑΤΕ ΠΙΣΩ" : "ΔΗΜΙΟΥΡΓΗΣΤΕ ΛΟΓΑΡΙΑΣΜΟ"}
           </span>
           <h2>
             {customer
               ? "Ο λογαριασμός πελάτη σας"
-              : mode === "login"
-                ? "Σύνδεση στον λογαριασμό σας"
-                : "Δημιουργήστε τον χώρο σας"}
+              : mode === "recovery"
+                ? "Ανάκτηση κωδικού"
+                : mode === "login"
+                  ? "Σύνδεση στον λογαριασμό σας"
+                  : "Δημιουργήστε τον χώρο σας"}
           </h2>
           <p>
-            {mode === "login"
-              ? "Συνεχίστε από εκεί που σταματήσατε."
-              : "Έτοιμοι σε λιγότερο από 2 λεπτά."}
+            {mode === "recovery"
+              ? "Θα σας στείλουμε ασφαλή σύνδεσμο στο email σας."
+              : mode === "login"
+                ? "Συνεχίστε από εκεί που σταματήσατε."
+                : "Έτοιμοι σε λιγότερο από 2 λεπτά."}
           </p>
           <Notice message={error} />
           {mode === "register" && !customer && (
-            <label>
-              Όνομα επιχείρησης
-              <input
-                value={form.businessName}
-                onChange={(e) =>
-                  setForm({ ...form, businessName: e.target.value })
-                }
-                required
-              />
-            </label>
+            <>
+              <label>
+                Όνομα επιχείρησης
+                <input
+                  value={form.businessName}
+                  onChange={(e) => setForm({ ...form, businessName: e.target.value })}
+                  autoComplete="organization"
+                  required
+                />
+              </label>
+              <label>
+                Επάγγελμα / Ειδικότητα
+                <input
+                  value={form.businessCategory}
+                  onChange={(e) => setForm({ ...form, businessCategory: e.target.value })}
+                  placeholder="π.χ. Κομμωτήριο, αισθητική, φυσικοθεραπεία"
+                  required
+                />
+              </label>
+              <label>
+                Διεύθυνση επιχείρησης
+                <input
+                  value={form.businessAddress}
+                  onChange={(e) => setForm({ ...form, businessAddress: e.target.value })}
+                  placeholder="Οδός και αριθμός"
+                  autoComplete="street-address"
+                  required
+                />
+              </label>
+              <label>
+                Πόλη
+                <input
+                  value={form.businessCity}
+                  onChange={(e) => setForm({ ...form, businessCity: e.target.value })}
+                  autoComplete="address-level2"
+                  required
+                />
+              </label>
+              <label>
+                Τηλέφωνο επιχείρησης
+                <input
+                  type="tel"
+                  value={form.businessPhone}
+                  onChange={(e) => setForm({ ...form, businessPhone: e.target.value })}
+                  autoComplete="tel"
+                  required
+                />
+              </label>
+              <label>
+                Περιγραφή επιχείρησης
+                <textarea
+                  value={form.businessDescription}
+                  onChange={(e) => setForm({ ...form, businessDescription: e.target.value })}
+                  rows={3}
+                  placeholder="Περιγράψτε σύντομα την επιχείρηση και τις υπηρεσίες σας"
+                />
+              </label>
+            </>
           )}
           <label>
             Email
@@ -3795,22 +3850,35 @@ function AuthPage({ mode, customer = false, modal = false, onModeChange, onAuthe
               required
             />
           </label>
-          <label>
-            Κωδικός
-            <input
-              type="password"
-              value={form.password}
-              onChange={(e) => setForm({ ...form, password: e.target.value })}
-              minLength="6"
-              required
-            />
-          </label>
+          {mode !== "recovery" && (
+            <label>
+              Κωδικός
+              <input
+                type="password"
+                value={form.password}
+                onChange={(e) => setForm({ ...form, password: e.target.value })}
+                minLength="6"
+                required
+              />
+            </label>
+          )}
+          {mode === "login" && (
+            <button
+              type="button"
+              className="auth-switch"
+              onClick={() => onModeChange ? onModeChange("recovery") : navigate("/forgot-password")}
+            >
+              Ξέχασα τον κωδικό μου
+            </button>
+          )}
           <button className="primary-button full" disabled={loading}>
             {loading
               ? "Φόρτωση..."
-              : mode === "login"
-                ? "Σύνδεση"
-                : "Δημιουργία λογαριασμού"}{" "}
+              : mode === "recovery"
+                ? "Αποστολή συνδέσμου"
+                : mode === "login"
+                  ? "Σύνδεση"
+                  : "Δημιουργία λογαριασμού"}{" "}
             <ChevronRight size={17} />
           </button>
           <small className="auth-switch">
@@ -3970,7 +4038,7 @@ function PublicBooking() {
     <div className="public-page">
       <header className="public-header">
         <Link className="brand" to="/">
-          <span className="brand-mark">B</span>
+          <span className="brand-mark"><img src="/icons/icon-512.svg" alt="" /></span>
           <span>
             book<span>easy</span>
           </span>
@@ -4119,7 +4187,7 @@ function CustomerAppointments() {
     <div className="customer-page">
       <header className="public-header">
         <Link className="brand" to="/">
-          <span className="brand-mark">B</span>
+          <span className="brand-mark"><img src="/icons/icon-512.svg" alt="" /></span>
           <span>
             book<span>easy</span>
           </span>

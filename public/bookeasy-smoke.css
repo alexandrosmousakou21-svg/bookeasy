@@ -1,0 +1,60 @@
+/* BookEasy atmospheric silver haze */
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: -16%;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  will-change: transform;
+}
+
+.hero::before {
+  opacity: .24;
+  filter: blur(44px);
+  background:
+    radial-gradient(ellipse at 20% 58%, rgba(225,230,239,.30), transparent 38%),
+    radial-gradient(ellipse at 72% 34%, rgba(135,151,167,.27), transparent 42%),
+    radial-gradient(ellipse at 52% 82%, rgba(38,57,78,.30), transparent 44%);
+  animation: bookeasy-smoke-a 32s ease-in-out infinite alternate;
+}
+
+.hero::after {
+  opacity: .17;
+  filter: blur(58px);
+  background:
+    radial-gradient(ellipse at 78% 66%, rgba(225,230,239,.25), transparent 36%),
+    radial-gradient(ellipse at 35% 25%, rgba(135,151,167,.24), transparent 43%);
+  animation: bookeasy-smoke-b 40s ease-in-out infinite alternate;
+}
+
+@keyframes bookeasy-smoke-a {
+  from { transform: translate3d(-2%, 1%, 0) scale(1); }
+  to   { transform: translate3d(3%, -2%, 0) scale(1.09); }
+}
+
+@keyframes bookeasy-smoke-b {
+  from { transform: translate3d(2%, -1%, 0) scale(1.06); }
+  to   { transform: translate3d(-3%, 2%, 0) scale(.98); }
+}
+
+@media (max-width: 760px) {
+  .hero::before { opacity: .19; filter: blur(30px); }
+  .hero::after { opacity: .12; filter: blur(38px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero::before,
+  .hero::after {
+    animation: none;
+    will-change: auto;
+  }
+}
+
+/* Smoke is reserved for the public homepage, never internal app backgrounds. */
+.hero-background-mode .hero::before,
+.hero-background-mode .hero::after {
+  display: none !important;
+}

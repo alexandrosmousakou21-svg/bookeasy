@@ -1,0 +1,288 @@
+/* BOOKEASY — BRIGHT FUTURE 2100 GREEN UNIVERSE */
+
+:root {
+  color-scheme: light;
+
+  --be-bg: #f5faf4;
+  --be-surface: #ffffff;
+  --be-surface-soft: #edf6ec;
+  --be-green: #63b947;
+  --be-green-deep: #347d48;
+  --be-mint: #a9e8c5;
+  --be-lime: #c9ef91;
+  --be-lavender: #c9b8f5;
+  --be-chrome: #dce5e2;
+  --be-text: #263d32;
+  --be-muted: #708579;
+  --be-border: rgba(67, 137, 83, .16);
+  --be-glow: rgba(99, 185, 71, .22);
+}
+
+html {
+  background: var(--be-bg);
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(169,232,197,.34), transparent 38%),
+    radial-gradient(ellipse at 88% 18%, rgba(201,184,245,.19), transparent 32%),
+    linear-gradient(145deg, #f8fcf6, #edf6ee 55%, #f7faff) !important;
+  color: var(--be-text) !important;
+}
+
+#root {
+  min-height: 100vh;
+  background: transparent;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* HOME */
+.home-layout,
+.home-premium-minimal,
+.home-minimal-main {
+  background: transparent !important;
+  color: var(--be-text) !important;
+}
+
+.home-header {
+  background: rgba(255,255,255,.72) !important;
+  border-bottom: 1px solid var(--be-border) !important;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+.home-brand,
+.home-header a,
+.home-header button {
+  color: var(--be-text);
+}
+
+.home-hero {
+  background: transparent !important;
+}
+
+.home-hero-copy h1,
+.home-hero h1,
+.home-kicker {
+  color: var(--be-text) !important;
+}
+
+.home-hero-copy p {
+  color: var(--be-muted) !important;
+}
+
+.home-primary-cta,
+.home-nav-cta {
+  background: linear-gradient(120deg, #75c957, #3c9b58) !important;
+  color: white !important;
+  border: 1px solid rgba(255,255,255,.55) !important;
+  box-shadow: 0 12px 35px rgba(74,164,83,.22);
+}
+
+.home-login {
+  color: var(--be-green-deep) !important;
+}
+
+/* 3D HERO UNIVERSE */
+.hf-hero-stage {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 48%, rgba(169,232,197,.34), transparent 57%),
+    radial-gradient(ellipse at 80% 20%, rgba(201,184,245,.22), transparent 45%),
+    linear-gradient(145deg, rgba(255,255,255,.72), rgba(235,247,237,.54)) !important;
+  border: 1px solid rgba(108,177,119,.20);
+  border-radius: 36px;
+  box-shadow:
+    0 30px 90px rgba(65,125,75,.10),
+    inset 0 1px 0 rgba(255,255,255,.95);
+}
+
+.hf-scene {
+  filter: saturate(1.12);
+}
+
+.hf-halo {
+  background: radial-gradient(circle, rgba(135,226,155,.48), rgba(182,238,209,.15) 48%, transparent 72%) !important;
+  filter: blur(12px);
+}
+
+.hf-orb-main {
+  background:
+    radial-gradient(circle at 30% 23%, rgba(255,255,255,.98), transparent 22%),
+    radial-gradient(circle at 38% 30%, #d9ffe3, #91dca5 34%, #53b878 62%, #d9c8ff 100%) !important;
+  border: 1px solid rgba(255,255,255,.95) !important;
+  box-shadow:
+    0 0 30px rgba(112,215,137,.52),
+    0 0 85px rgba(116,213,153,.30),
+    inset -15px -18px 35px rgba(49,116,76,.22),
+    inset 12px 12px 25px rgba(255,255,255,.82) !important;
+}
+
+.hf-orb-small,
+.hf-orb-tiny {
+  background: linear-gradient(135deg, #ffffff, #b8efd0 48%, #cbbaf6) !important;
+  border: 1px solid rgba(255,255,255,.95) !important;
+  box-shadow: 0 0 32px rgba(120,207,151,.32);
+}
+
+.hf-orbit {
+  border-color: rgba(91,177,111,.34) !important;
+}
+
+.hf-particle {
+  background: #79ce91 !important;
+  box-shadow: 0 0 14px rgba(111,213,145,.75);
+}
+
+.hf-floating-card {
+  background: rgba(255,255,255,.82) !important;
+  color: var(--be-text) !important;
+  border: 1px solid rgba(255,255,255,.95) !important;
+  box-shadow: 0 18px 45px rgba(58,116,73,.12);
+  backdrop-filter: blur(20px);
+}
+
+.hf-card-icon {
+  color: #8d78ce !important;
+}
+
+.hf-live-dot {
+  background: #65c77b !important;
+  box-shadow: 0 0 12px rgba(101,199,123,.75);
+}
+
+.hf-stage-caption {
+  color: var(--be-green-deep) !important;
+}
+
+/* SHARED SURFACES */
+.app-shell,
+.main-content,
+.content,
+.page-content,
+.customer-page,
+.customer-layout {
+  background: transparent !important;
+  color: var(--be-text);
+}
+
+.sidebar,
+.topbar,
+.workspace-switcher {
+  background: rgba(255,255,255,.82) !important;
+  color: var(--be-text) !important;
+  border-color: var(--be-border) !important;
+  backdrop-filter: blur(20px);
+}
+
+.sidebar {
+  box-shadow: 8px 0 35px rgba(59,115,70,.06);
+}
+
+.sidebar a,
+.sidebar button,
+.breadcrumbs,
+.page-header,
+.page-header h1 {
+  color: var(--be-text);
+}
+
+.business-card,
+.service-card,
+.staff-card,
+.stat-card,
+.dashboard-card,
+.panel,
+.modal,
+.auth-card,
+.booking-card {
+  background: rgba(255,255,255,.88) !important;
+  color: var(--be-text) !important;
+  border-color: var(--be-border) !important;
+  box-shadow: 0 12px 35px rgba(61,119,72,.07);
+  backdrop-filter: blur(16px);
+}
+
+input,
+select,
+textarea {
+  background: rgba(255,255,255,.94) !important;
+  color: var(--be-text) !important;
+  border-color: var(--be-border) !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid rgba(99,185,71,.28) !important;
+  border-color: var(--be-green) !important;
+}
+
+.primary-button,
+button.primary,
+.submit-button {
+  background: linear-gradient(120deg, #79ce5a, #429e59) !important;
+  color: white !important;
+  border-color: transparent !important;
+  box-shadow: 0 8px 25px rgba(77,166,83,.19);
+}
+
+.outline-button,
+.secondary-button {
+  border-color: rgba(82,160,100,.32) !important;
+  color: var(--be-green-deep) !important;
+}
+
+a {
+  text-decoration-color: rgba(99,185,71,.35);
+}
+
+::selection {
+  background: #bcebc8;
+  color: #203b2b;
+}
+
+/* STATUS COLORS */
+.success,
+.status-success {
+  color: #258d57;
+}
+
+.error,
+.status-error {
+  color: #d34f65;
+}
+
+/* MOBILE */
+@media (max-width: 760px) {
+  .hf-hero-stage {
+    border-radius: 24px;
+  }
+
+  .home-header {
+    backdrop-filter: blur(14px);
+  }
+
+  .hf-floating-card {
+    transform: scale(.88);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}

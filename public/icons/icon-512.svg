@@ -1,6 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="BookEasy">
-  <rect width="512" height="512" rx="112" fill="#F6EFE6"/>
-  <rect x="64" y="64" width="384" height="384" rx="90" fill="#C9A98F"/>
-  <circle cx="256" cy="256" r="138" fill="#5A4638"/>
-  <path d="M194 178h91c35 0 58 21 58 51 0 23-13 38-34 46 26 6 45 24 45 53 0 34-26 58-64 58H194V178Zm52 44v40h28c13 0 21-8 21-21s-8-19-21-19h-28Zm0 84v40h36c15 0 23-8 23-20s-8-20-23-20h-36Z" fill="#FBF7F1"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="BookEasy">
+  <defs>
+    <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".48" stop-color="#DCE5F0"/>
+      <stop offset="1" stop-color="#8797A7"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#526D88"/>
+      <stop offset="1" stop-color="#26394E"/>
+    </linearGradient>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="9" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <circle cx="256" cy="256" r="220" fill="#172536" stroke="url(#silver)" stroke-width="8"/>
+  <circle cx="256" cy="256" r="190" fill="none" stroke="#8797A7" stroke-opacity=".35" stroke-width="2"/>
+  <path d="M126 256a130 130 0 0 1 260 0" fill="none" stroke="url(#silver)" stroke-width="12" stroke-linecap="round" filter="url(#glow)"/>
+  <path d="M386 256a130 130 0 0 1-260 0" fill="none" stroke="url(#blue)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M194 155h88c51 0 79 25 79 65 0 26-14 45-37 55 31 9 49 31 49 62 0 46-34 75-91 75H194V155zm57 48v53h26c20 0 30-10 30-27 0-17-10-26-30-26h-26zm0 98v63h31c22 0 34-11 34-31 0-21-12-32-34-32h-31z" fill="url(#silver)"/>
+  <path d="M107 256h35M370 256h35" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="256" cy="65" r="7" fill="#FFFFFF" filter="url(#glow)"/>
+  <circle cx="256" cy="447" r="7" fill="#FFFFFF" filter="url(#glow)"/>
 </svg>

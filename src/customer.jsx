@@ -152,7 +152,7 @@ function CustomerHeader({ user, onLogout, headerAction }) {
   return (
     <header className="public-header">
       <Link className="brand" to="/">
-        <span className="brand-mark">B</span>
+        <span className="brand-mark"><img src="/icons/icon-512.svg" alt="" /></span>
         <span>
           book<span>easy</span>
         </span>
@@ -412,7 +412,7 @@ export function CustomerAuth({ mode }) {
       const result =
         mode === "login"
           ? await supabase.auth.signInWithPassword({
-              email: form.email,
+              email: form.email.trim().toLowerCase(),
               password: form.password,
             })
           : await supabase.auth.signUp({
@@ -466,7 +466,7 @@ export function CustomerAuth({ mode }) {
     <div className="auth-layout">
       <div className="auth-aside">
         <div className="auth-brand-row"><Link className="brand light" to="/">
-          <span className="brand-mark">B</span>
+          <span className="brand-mark"><img src="/icons/icon-512.svg" alt="" /></span>
           <span>
             book<span>easy</span>
           </span>
@@ -1297,7 +1297,7 @@ export function CustomerBooking({ dashboardMode = false, business: dashboardBusi
           style={
             data.business.cover_image_url
               ? {
-                  backgroundImage: `linear-gradient(180deg, rgba(64,76,30,.18), #E4E5E3), url(${data.business.cover_image_url})`,
+                  backgroundImage: `linear-gradient(180deg, rgba(38,50,63,.32), rgba(38,57,78,.82)), url(${data.business.cover_image_url})`,
                   backgroundSize: "cover",
                   backgroundPosition: "center",
                 }

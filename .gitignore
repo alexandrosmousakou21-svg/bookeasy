@@ -6,3 +6,13 @@ dist/
 .vercel
 dist/supabase/.temp/
 bookeasy.zip
+
+# Supabase local temporary files
+supabase/.temp/
+
+# Local backups and experiments
+*.backup
+*.backup-*
+*.before-*
+.bookeasy-*-backup-*/
+.bookeasy-*/

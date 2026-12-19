@@ -1,0 +1,2788 @@
+/* BOOKEASY — FUTURE 2100 GLOBAL DESIGN SYSTEM */
+
+:root {
+  color-scheme: dark;
+  --be-bg: #080d0a;
+  --be-bg-soft: #101912;
+  --be-panel: rgba(20, 32, 24, .76);
+  --be-panel-strong: rgba(24, 39, 29, .92);
+  --be-olive: #404c1e;
+  --be-olive-light: #69783a;
+  --be-mint: #a7f5c5;
+  --be-mint-bright: #69ffc0;
+  --be-cyan: #7de8e0;
+  --be-gold: #e9c879;
+  --be-text: #f0f5ed;
+  --be-muted: #a6b3a5;
+  --be-border: rgba(169, 239, 190, .16);
+  --be-glow: 0 0 32px rgba(105, 255, 192, .13);
+  --be-radius: 22px;
+}
+
+html {
+  background: var(--be-bg);
+  scroll-behavior: smooth;
+}
+
+body {
+  color: var(--be-text);
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(74, 112, 55, .19), transparent 38%),
+    radial-gradient(ellipse at 88% 28%, rgba(32, 117, 91, .13), transparent 34%),
+    linear-gradient(145deg, #080d0a 0%, #0c1510 48%, #080e0b 100%);
+  background-attachment: fixed;
+}
+
+#root {
+  min-height: 100vh;
+  isolation: isolate;
+}
+
+::selection {
+  color: #07130d;
+  background: var(--be-mint);
+}
+
+/* Universal surfaces */
+:where(
+  [class*="card"],
+  [class*="panel"],
+  [class*="modal"],
+  [class*="dialog"],
+  [class*="surface"],
+  [class*="widget"],
+  [class*="appointment"],
+  [class*="dashboard"]
+) {
+  border-color: var(--be-border);
+}
+
+:where(
+  [class*="card"],
+  [class*="panel"],
+  [class*="widget"],
+  [class*="surface"]
+) {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+:where(
+  button,
+  [role="button"],
+  input[type="submit"],
+  a[class*="button"],
+  a[class*="btn"]
+) {
+  transition:
+    transform .24s cubic-bezier(.2,.8,.2,1),
+    box-shadow .24s ease,
+    border-color .24s ease,
+    filter .24s ease;
+}
+
+:where(button, [role="button"], input[type="submit"]):not(:disabled):hover {
+  filter: brightness(1.12);
+  box-shadow: 0 0 24px rgba(105, 255, 192, .16);
+}
+
+:where(button, [role="button"]):not(:disabled):active {
+  transform: scale(.975);
+}
+
+/* Inputs, selects and textareas */
+:where(input, textarea, select) {
+  color: var(--be-text);
+  accent-color: var(--be-mint-bright);
+}
+
+:where(input:not([type="checkbox"]):not([type="radio"]),
+textarea,
+select) {
+  border-color: var(--be-border);
+  background-color: rgba(8, 17, 12, .76);
+  border-radius: 14px;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+:where(input, textarea, select):focus {
+  outline: none;
+  border-color: rgba(105, 255, 192, .7);
+  box-shadow: 0 0 0 3px rgba(105, 255, 192, .10),
+              0 0 22px rgba(105, 255, 192, .08);
+}
+
+::placeholder {
+  color: #839387;
+  opacity: 1;
+}
+
+/* Premium glass surfaces */
+:where(
+  [class*="card"],
+  [class*="panel"],
+  [class*="modal"],
+  [class*="dialog"]
+) {
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.045),
+    0 18px 55px rgba(0,0,0,.20);
+}
+
+/* Emerald light details */
+:where(
+  [class*="primary"],
+  [class*="submit"],
+  [class*="cta"]
+) {
+  --be-action-glow: rgba(105, 255, 192, .24);
+}
+
+:where(a, button) {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  text-decoration-color: rgba(167,245,197,.35);
+  text-underline-offset: 4px;
+}
+
+/* Existing immersive hero */
+.hf-hero-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(75, 135, 79, .17), transparent 58%),
+    linear-gradient(135deg, rgba(14,27,18,.76), rgba(7,14,10,.48));
+  border: 1px solid rgba(167,245,197,.14);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06),
+              0 25px 90px rgba(0,0,0,.25);
+}
+
+.hf-hero-stage::before,
+.hf-hero-stage::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+  filter: blur(35px);
+  z-index: -1;
+}
+
+.hf-hero-stage::before {
+  width: 35vw;
+  height: 35vw;
+  min-width: 220px;
+  min-height: 220px;
+  top: -20%;
+  left: -10%;
+  background: rgba(89, 190, 113, .10);
+  animation: be-orbit-glow 12s ease-in-out infinite alternate;
+}
+
+.hf-hero-stage::after {
+  width: 30vw;
+  height: 30vw;
+  min-width: 180px;
+  min-height: 180px;
+  right: -10%;
+  bottom: -25%;
+  background: rgba(61, 190, 163, .09);
+  animation: be-orbit-glow 15s ease-in-out infinite alternate-reverse;
+}
+
+#bookeasy-ambient-canvas {
+  pointer-events: none;
+}
+
+/* Existing Future 2100 accessory illustrations */
+:where(
+  [class*="accessory"],
+  [class*="floating"],
+  [class*="miniature"],
+  [class*="particle"]
+) {
+  transform-origin: center;
+  will-change: transform;
+}
+
+:where([class*="floating"], [class*="accessory"]) {
+  animation: be-float 7s ease-in-out infinite;
+}
+
+:where([class*="floating"]):nth-child(2n) {
+  animation-delay: -2.5s;
+}
+
+:where([class*="floating"]):nth-child(3n) {
+  animation-delay: -4s;
+}
+
+/* Ambient animated light waves */
+.be-ambient-wave {
+  position: absolute;
+  inset: auto -15% -65% -15%;
+  height: 75%;
+  pointer-events: none;
+  border: 1px solid rgba(105,255,192,.12);
+  border-radius: 50%;
+  box-shadow: 0 -12px 55px rgba(75,210,145,.045);
+  animation: be-wave 13s ease-in-out infinite;
+}
+
+.be-ambient-wave:nth-child(2) {
+  animation-delay: -4s;
+  opacity: .55;
+}
+
+.be-ambient-wave:nth-child(3) {
+  animation-delay: -8s;
+  opacity: .3;
+}
+
+/* Navigation and overlays */
+:where(nav, header, [role="navigation"]) {
+  -webkit-backdrop-filter: blur(18px);
+}
+
+:where([role="dialog"], [aria-modal="true"]) {
+  color: var(--be-text);
+  border-color: var(--be-border);
+}
+
+/* Scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #536d50 #0b120d;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: #0b120d;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #536d50;
+  border-radius: 20px;
+}
+
+/* Motion */
+@keyframes be-float {
+  0%, 100% { transform: translate3d(0,0,0) rotate(-2deg); }
+  50% { transform: translate3d(0,-13px,0) rotate(2deg); }
+}
+
+@keyframes be-orbit-glow {
+  from { transform: translate3d(-8px,0,0) scale(.92); opacity: .55; }
+  to { transform: translate3d(18px,12px,0) scale(1.12); opacity: 1; }
+}
+
+@keyframes be-wave {
+  0%, 100% { transform: translateY(0) scaleX(.96); }
+  50% { transform: translateY(-18px) scaleX(1.04); }
+}
+
+/* Tablet and mobile */
+@media (max-width: 900px) {
+  :root { --be-radius: 18px; }
+
+  .hf-hero-stage {
+    border-radius: 20px;
+  }
+
+  :where([class*="card"], [class*="panel"], [class*="modal"]) {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    background-attachment: scroll;
+  }
+
+  :where(input:not([type="checkbox"]):not([type="radio"]),
+  textarea, select, button) {
+    max-width: 100%;
+  }
+
+  .hf-hero-stage::before,
+  .hf-hero-stage::after {
+    opacity: .55;
+  }
+
+  :where([class*="floating"], [class*="accessory"]) {
+    animation-duration: 10s;
+  }
+}
+
+/* Accessibility and battery/performance */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+
+/* AUTH — FUTURE 2100 PREMIUM EXPERIENCE */
+.auth-layout {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  overflow: hidden;
+  color: #f0f5ed;
+  background:
+    radial-gradient(ellipse at 12% 18%, rgba(83, 145, 83, .20), transparent 38%),
+    radial-gradient(ellipse at 88% 82%, rgba(46, 160, 129, .13), transparent 40%),
+    linear-gradient(135deg, #080e0a, #101c13 55%, #080e0b);
+}
+
+.auth-layout::before,
+.auth-layout::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 50%;
+  filter: blur(2px);
+}
+
+.auth-layout::before {
+  width: 460px;
+  height: 460px;
+  top: -240px;
+  left: -150px;
+  border: 1px solid rgba(167, 245, 197, .13);
+  box-shadow:
+    0 0 70px rgba(105, 255, 192, .08),
+    inset 0 0 70px rgba(105, 255, 192, .05);
+  animation: be-auth-orbit 18s ease-in-out infinite alternate;
+}
+
+.auth-layout::after {
+  width: 340px;
+  height: 340px;
+  right: -170px;
+  bottom: -180px;
+  border: 1px solid rgba(233, 200, 121, .13);
+  box-shadow: 0 0 80px rgba(233, 200, 121, .07);
+  animation: be-auth-orbit 14s ease-in-out infinite alternate-reverse;
+}
+
+.auth-aside {
+  position: relative;
+  background:
+    linear-gradient(145deg, rgba(30, 55, 36, .55), rgba(8, 16, 11, .38));
+  border-right: 1px solid rgba(167, 245, 197, .13);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+
+.auth-aside h1 {
+  color: #f0f5ed;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+
+.auth-aside h1 em {
+  color: #a7f5c5;
+  text-shadow: 0 0 28px rgba(105, 255, 192, .18);
+}
+
+.auth-aside p {
+  color: #b6c6b7;
+  line-height: 1.8;
+}
+
+.auth-brand-row .brand {
+  filter: drop-shadow(0 0 16px rgba(105, 255, 192, .12));
+}
+
+.auth-form-wrap {
+  position: relative;
+  z-index: 1;
+}
+
+.auth-form {
+  position: relative;
+  padding: clamp(24px, 4vw, 46px);
+  border: 1px solid rgba(167, 245, 197, .17);
+  border-radius: 26px;
+  background:
+    linear-gradient(145deg, rgba(26, 42, 30, .88), rgba(10, 19, 13, .92));
+  box-shadow:
+    0 30px 90px rgba(0, 0, 0, .35),
+    inset 0 1px 0 rgba(255,255,255,.07),
+    0 0 50px rgba(105, 255, 192, .045);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+.auth-form h2 {
+  color: #f2f7ef;
+  letter-spacing: -.035em;
+}
+
+.auth-form > p {
+  color: #a9b9aa;
+  line-height: 1.7;
+}
+
+.auth-form label {
+  color: #d7e6d7;
+  font-weight: 600;
+  gap: 9px;
+}
+
+.auth-form input {
+  min-height: 49px;
+  padding: 12px 15px;
+  color: #f0f5ed;
+  border: 1px solid rgba(167, 245, 197, .17);
+  border-radius: 13px;
+  background: rgba(5, 13, 8, .72);
+}
+
+.auth-form input:focus {
+  border-color: #69ffc0;
+  box-shadow: 0 0 0 3px rgba(105, 255, 192, .10),
+              0 0 26px rgba(105, 255, 192, .09);
+}
+
+.auth-form .primary-button {
+  min-height: 52px;
+  color: #07130d;
+  border: 1px solid rgba(167, 245, 197, .65);
+  border-radius: 15px;
+  background: linear-gradient(110deg, #a7f5c5, #69ffc0 55%, #7de8e0);
+  box-shadow: 0 8px 28px rgba(65, 220, 153, .17);
+  font-weight: 800;
+}
+
+.auth-form .primary-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 38px rgba(65, 220, 153, .25);
+}
+
+.auth-form .auth-switch {
+  color: #a7f5c5;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.auth-form .auth-switch:hover {
+  color: #e9c879;
+}
+
+.auth-form .eyebrow,
+.auth-aside .eyebrow {
+  color: #a7f5c5;
+  letter-spacing: .14em;
+}
+
+@keyframes be-auth-orbit {
+  from { transform: translate3d(-8px, 0, 0) rotate(0deg); }
+  to { transform: translate3d(20px, 18px, 0) rotate(16deg); }
+}
+
+@media (max-width: 760px) {
+  .auth-layout {
+    min-height: 100svh;
+  }
+
+  .auth-form {
+    padding: 25px 20px;
+    border-radius: 21px;
+  }
+
+  .auth-aside {
+    border-right: 0;
+    border-bottom: 1px solid rgba(167, 245, 197, .13);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-layout::before,
+  .auth-layout::after {
+    animation: none;
+  }
+}
+
+
+/* BOOKEASY DASHBOARD FUTURE 2100 */
+
+/* Main professional workspace */
+.dashboard-shell,
+.dashboard-layout {
+  color: #edf5eb;
+  background:
+    radial-gradient(ellipse at 82% 4%, rgba(75, 135, 85, .12), transparent 34%),
+    linear-gradient(145deg, #0a110c, #101b13 58%, #0a120d);
+}
+
+.dashboard-layout {
+  gap: 18px;
+}
+
+.dashboard-shell {
+  min-height: 100vh;
+}
+
+.dashboard-shell main,
+.dashboard-layout main,
+.dashboard-content {
+  min-width: 0;
+}
+
+/* Sidebar */
+.sidebar {
+  background:
+    linear-gradient(180deg, rgba(20, 39, 25, .97), rgba(8, 17, 11, .98));
+  border-right: 1px solid rgba(167, 245, 197, .13);
+  box-shadow: 12px 0 45px rgba(0, 0, 0, .18);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+.sidebar-top,
+.sidebar-footer {
+  border-color: rgba(167, 245, 197, .12);
+}
+
+.sidebar a,
+.sidebar button {
+  transition:
+    background .22s ease,
+    color .22s ease,
+    transform .22s ease,
+    border-color .22s ease;
+}
+
+.sidebar a:hover,
+.sidebar button:hover {
+  color: #b5f7cc;
+  background: rgba(105, 255, 192, .075);
+  border-color: rgba(105, 255, 192, .16);
+  transform: translateX(2px);
+}
+
+.sidebar a.active,
+.sidebar button.active,
+.sidebar [aria-current="page"] {
+  color: #b5f7cc;
+  background: linear-gradient(100deg, rgba(105, 255, 192, .15), rgba(105, 255, 192, .035));
+  border-color: rgba(105, 255, 192, .24);
+  box-shadow: inset 3px 0 #69ffc0, 0 0 22px rgba(105, 255, 192, .045);
+}
+
+/* Headers and typography */
+.dashboard-shell h1,
+.dashboard-shell h2,
+.dashboard-shell h3,
+.dashboard-layout h1,
+.dashboard-layout h2,
+.dashboard-layout h3 {
+  color: #eff7ed;
+  letter-spacing: -.025em;
+}
+
+.dashboard-shell p,
+.dashboard-layout p {
+  line-height: 1.65;
+}
+
+.dashboard-shell small,
+.dashboard-layout small {
+  color: #a7b9a8;
+}
+
+.dashboard-shell button,
+.dashboard-layout button {
+  transition:
+    transform .2s ease,
+    box-shadow .2s ease,
+    border-color .2s ease,
+    background .2s ease;
+}
+
+/* Cards and panels */
+.dashboard-card,
+.stat-card,
+.panel,
+.glass-card,
+.table-panel,
+.calendar-card,
+.calendar-panel,
+.settings-panel,
+.subscription-panel,
+.support-panel,
+.professional-card,
+.professional-ai-card,
+.service-card,
+.staff-card,
+.customer-card,
+.customer-section-card,
+.customer-profile-panel,
+.booking-card {
+  color: #edf5eb;
+  border: 1px solid rgba(167, 245, 197, .13);
+  background:
+    linear-gradient(145deg, rgba(28, 46, 32, .78), rgba(12, 23, 15, .88));
+  box-shadow:
+    0 18px 48px rgba(0, 0, 0, .17),
+    inset 0 1px 0 rgba(255, 255, 255, .035);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.dashboard-card:hover,
+.stat-card:hover,
+.service-card:hover,
+.staff-card:hover,
+.professional-card:hover {
+  border-color: rgba(105, 255, 192, .28);
+  box-shadow:
+    0 20px 55px rgba(0, 0, 0, .24),
+    0 0 28px rgba(105, 255, 192, .055);
+}
+
+/* Statistics */
+.stat-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::after {
+  content: "";
+  position: absolute;
+  width: 130px;
+  height: 130px;
+  right: -65px;
+  top: -75px;
+  border-radius: 50%;
+  border: 1px solid rgba(167, 245, 197, .12);
+  box-shadow: 0 0 35px rgba(105, 255, 192, .06);
+  pointer-events: none;
+}
+
+/* Appointments and tables */
+.appointment-row,
+.appointment-info,
+.customer-appointment,
+.customer-appointments-groups,
+.table-wrap {
+  color: #e8f1e7;
+}
+
+.appointment-row,
+.customer-appointment {
+  border-color: rgba(167, 245, 197, .12);
+  background: rgba(7, 17, 10, .35);
+  transition: background .2s ease, border-color .2s ease;
+}
+
+.appointment-row:hover,
+.customer-appointment:hover {
+  background: rgba(105, 255, 192, .055);
+  border-color: rgba(105, 255, 192, .22);
+}
+
+.table-wrap {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(105, 255, 192, .35) transparent;
+}
+
+.table-wrap table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.table-wrap th {
+  color: #b8d4bd;
+  background: rgba(105, 255, 192, .055);
+  border-color: rgba(167, 245, 197, .12);
+}
+
+.table-wrap td {
+  color: #e1ece0;
+  border-color: rgba(167, 245, 197, .09);
+}
+
+.table-wrap tr:hover td {
+  background: rgba(105, 255, 192, .035);
+}
+
+/* Calendar */
+.calendar-card,
+.calendar-panel {
+  overflow: hidden;
+}
+
+.calendar-toolbar {
+  border-color: rgba(167, 245, 197, .13);
+}
+
+.calendar-grid {
+  gap: 5px;
+}
+
+.calendar-day {
+  color: #dcebdd;
+  border: 1px solid rgba(167, 245, 197, .08);
+  border-radius: 10px;
+  background: rgba(7, 17, 10, .32);
+  transition: background .2s ease, border-color .2s ease;
+}
+
+.calendar-day:hover {
+  background: rgba(105, 255, 192, .09);
+  border-color: rgba(105, 255, 192, .25);
+}
+
+.calendar-event {
+  border: 1px solid rgba(105, 255, 192, .2);
+  background: rgba(105, 255, 192, .11);
+  color: #c9f8d7;
+}
+
+/* Forms and controls */
+.dashboard-shell input,
+.dashboard-shell select,
+.dashboard-shell textarea,
+.dashboard-layout input,
+.dashboard-layout select,
+.dashboard-layout textarea,
+.customer-profile-form input,
+.customer-profile-form select,
+.customer-profile-form textarea {
+  color: #edf5eb;
+  border-color: rgba(167, 245, 197, .17);
+  background-color: rgba(5, 14, 8, .68);
+}
+
+.dashboard-shell input::placeholder,
+.dashboard-shell textarea::placeholder,
+.dashboard-layout input::placeholder,
+.dashboard-layout textarea::placeholder {
+  color: #829787;
+}
+
+.dashboard-shell input:focus,
+.dashboard-shell select:focus,
+.dashboard-shell textarea:focus,
+.dashboard-layout input:focus,
+.dashboard-layout select:focus,
+.dashboard-layout textarea:focus {
+  outline: none;
+  border-color: #69ffc0;
+  box-shadow: 0 0 0 3px rgba(105, 255, 192, .10);
+}
+
+.dashboard-shell label,
+.dashboard-layout label {
+  color: #d6e5d6;
+}
+
+/* Menus, modals and notifications */
+.dropdown-menu,
+.context-menu,
+.notification-popover,
+.modal,
+.modal-header,
+.modal-footer,
+.notification-item,
+.notification-empty,
+.notification-push-settings {
+  color: #edf5eb;
+  border-color: rgba(167, 245, 197, .16);
+  background: linear-gradient(145deg, #17271b, #0c1710);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .4);
+}
+
+.modal-backdrop,
+.sidebar-scrim {
+  background: rgba(2, 8, 4, .76);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.notification-item {
+  border-bottom: 1px solid rgba(167, 245, 197, .10);
+}
+
+.notification-item:hover {
+  background: rgba(105, 255, 192, .07);
+}
+
+/* Service and staff cards */
+.service-grid,
+.staff-grid {
+  align-items: stretch;
+}
+
+.service-card,
+.staff-card {
+  overflow: hidden;
+  transition: transform .22s ease, border-color .22s ease;
+}
+
+.service-card:hover,
+.staff-card:hover {
+  transform: translateY(-3px);
+}
+
+.service-swatch {
+  box-shadow: 0 0 22px rgba(105, 255, 192, .12);
+}
+
+/* Customer experience */
+.customer-section-card,
+.customer-profile-panel,
+.customer-card,
+.customer-appointment {
+  border-radius: 18px;
+}
+
+.customer-profile-form {
+  color: #edf5eb;
+}
+
+.customer-appointment-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Subscription and support */
+.subscription-panel,
+.support-panel,
+.ai-chat-panel,
+.ai-support-card {
+  border-color: rgba(167, 245, 197, .15);
+  background: linear-gradient(145deg, rgba(25, 43, 29, .9), rgba(9, 18, 12, .94));
+}
+
+/* Buttons */
+.dashboard-shell button:focus-visible,
+.dashboard-layout button:focus-visible,
+.sidebar a:focus-visible {
+  outline: 2px solid #a7f5c5;
+  outline-offset: 3px;
+}
+
+/* Responsive workspace */
+@media (max-width: 900px) {
+  .dashboard-layout {
+    gap: 12px;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .table-wrap {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .dashboard-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dashboard-shell,
+  .dashboard-layout {
+    overflow-x: hidden;
+  }
+
+  .stat-card,
+  .dashboard-card,
+  .panel,
+  .table-panel,
+  .calendar-card,
+  .settings-panel,
+  .subscription-panel {
+    border-radius: 16px;
+  }
+
+  .service-grid,
+  .staff-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .modal {
+    max-width: calc(100vw - 20px);
+    max-height: 90svh;
+    overflow-y: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-shell *,
+  .dashboard-layout *,
+  .sidebar * {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
+
+/* =========================================================
+   BOOKEASY — AMBIENT FUTURE 2100 FINAL OVERRIDE
+   ========================================================= */
+
+:root {
+  color-scheme: dark;
+  --be-void: #050D08;
+  --be-bg: #07130B;
+  --be-mint: #A7F5C5;
+  --be-teal: #61E6CE;
+}
+
+/* Real 3D background behind every page */
+#root {
+  isolation: isolate;
+  min-height: 100vh;
+  background: transparent !important;
+}
+
+#root .ambient-layer {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  overflow: hidden;
+  opacity: 1 !important;
+  background:
+    radial-gradient(ellipse at 18% 20%, rgba(35, 115, 69, .25), transparent 48%),
+    radial-gradient(ellipse at 85% 78%, rgba(26, 130, 113, .16), transparent 46%),
+    linear-gradient(145deg, #050D08, #09170E 55%, #06110B) !important;
+}
+
+#root .ambient-layer canvas {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  opacity: .92 !important;
+  mix-blend-mode: screen;
+}
+
+#root .ambient-layer.is-reduced canvas {
+  display: none !important;
+}
+
+#root .experience-content {
+  position: relative !important;
+  z-index: 1 !important;
+  min-height: 100vh;
+  background: transparent !important;
+}
+
+/* Remove old ivory and lavender page backgrounds */
+#root .experience-content :is(
+  .home-layout,
+  .home-premium-minimal,
+  .home-minimal-main,
+  .home-showcase,
+  .public-page,
+  .customer-page,
+  .customer-home,
+  .customer-content,
+  .app-shell,
+  .main-content,
+  .content,
+  .auth-layout,
+  .booking-layout
+) {
+  background-color: transparent !important;
+}
+
+/* Home — deep immersive emerald */
+#root .experience-content .home-layout {
+  background:
+    radial-gradient(ellipse at 75% 40%, rgba(75, 220, 145, .10), transparent 45%),
+    linear-gradient(115deg, rgba(5, 15, 9, .88), rgba(7, 23, 13, .52) 65%, rgba(5, 15, 9, .25)) !important;
+}
+
+/* Customer hero */
+#root .experience-content .customer-hero {
+  background: linear-gradient(
+    145deg,
+    rgba(13, 36, 22, .82),
+    rgba(8, 24, 15, .66)
+  ) !important;
+  border-color: rgba(105, 255, 192, .16) !important;
+  backdrop-filter: blur(18px);
+}
+
+/* Dashboard surfaces */
+#root .experience-content .app-shell :is(
+  .panel,
+  .stat-card,
+  .weekly-activity,
+  .empty-state,
+  .calendar-panel,
+  .table-panel,
+  .notification-popover,
+  .service-card,
+  .staff-card
+) {
+  background: linear-gradient(
+    145deg,
+    rgba(17, 39, 25, .88),
+    rgba(7, 19, 12, .91)
+  ) !important;
+  border: 1px solid rgba(105, 255, 192, .14) !important;
+  color: #E8F7EC !important;
+  box-shadow: 0 16px 55px rgba(0, 0, 0, .20);
+}
+
+/* Navigation */
+#root .experience-content .app-shell .sidebar,
+#root .experience-content .app-shell .topbar {
+  background: rgba(5, 15, 9, .82) !important;
+  border-color: rgba(105, 255, 192, .12) !important;
+  backdrop-filter: blur(22px);
+}
+
+/* Inputs */
+#root .experience-content :is(input, select, textarea) {
+  background: rgba(3, 13, 8, .76) !important;
+  color: #F0FFF4 !important;
+  border-color: rgba(105, 255, 192, .20) !important;
+}
+
+#root .experience-content :is(input, select, textarea)::placeholder {
+  color: rgba(220, 240, 225, .48) !important;
+}
+
+/* Typography */
+#root .experience-content :is(
+  h1, h2, h3, h4, p, label, small, span, strong
+) {
+  text-shadow: none;
+}
+
+#root .experience-content .page-header h1,
+#root .experience-content .auth-aside h1 {
+  color: #F0FFF4 !important;
+}
+
+/* Buttons */
+#root .experience-content :is(.primary-button, .quick-action) {
+  background: linear-gradient(110deg, #A7F5C5, #61E6CE) !important;
+  color: #06140B !important;
+  border: 1px solid rgba(180, 255, 210, .55) !important;
+  box-shadow: 0 8px 28px rgba(65, 220, 145, .18);
+}
+
+/* Mobile */
+@media (max-width: 800px) {
+  #root .ambient-layer canvas {
+    opacity: .72 !important;
+  }
+
+  #root .experience-content .home-layout {
+    background: linear-gradient(
+      145deg,
+      rgba(5, 15, 9, .91),
+      rgba(7, 23, 13, .72)
+    ) !important;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  #root .ambient-layer canvas {
+    display: none !important;
+  }
+}
+
+
+/* =========================================================
+   BOOKEASY FUTURE 2100 — UNIFIED FINAL DESIGN LAYER
+   ========================================================= */
+
+:root {
+  --be-void: #050D08;
+  --be-bg: #07130B;
+  --be-surface: rgba(12, 31, 19, .88);
+  --be-surface-raised: rgba(19, 44, 28, .90);
+  --be-mint: #A7F5C5;
+  --be-teal: #61E6CE;
+  --be-lime: #C5F58B;
+  --be-gold: #E8C77A;
+  --be-text: #F0FFF4;
+  --be-muted: #B5C9BA;
+  --be-border: rgba(140, 255, 190, .17);
+  --be-glow: 0 0 30px rgba(80, 235, 155, .12);
+}
+
+/* Global page typography */
+#root .experience-content {
+  color: var(--be-text);
+}
+
+#root .experience-content :is(h1, h2, h3, h4, h5, strong, b) {
+  color: var(--be-text);
+}
+
+#root .experience-content :is(p, small, label, .muted, .description) {
+  color: var(--be-muted);
+}
+
+/* Homepage — immersive emerald environment */
+#root .experience-content .home-layout.home-premium-minimal {
+  color: var(--be-text) !important;
+  background:
+    radial-gradient(ellipse at 78% 35%, rgba(71, 220, 139, .13), transparent 43%),
+    radial-gradient(ellipse at 12% 82%, rgba(36, 155, 125, .10), transparent 40%),
+    linear-gradient(145deg, rgba(4, 13, 8, .91), rgba(8, 25, 15, .76)) !important;
+}
+
+#root .experience-content .home-showcase {
+  color: var(--be-text) !important;
+  background: transparent !important;
+}
+
+#root .experience-content .home-showcase .home-hero h1 {
+  color: #F0FFF4 !important;
+  text-shadow: 0 0 35px rgba(111, 245, 170, .12);
+}
+
+#root .experience-content .home-showcase .home-hero-copy > p {
+  color: #C0D4C5 !important;
+}
+
+#root .experience-content .home-premium-minimal :is(
+  .home-header,
+  .home-nav,
+  .home-header-actions
+) {
+  color: var(--be-text);
+}
+
+#root .experience-content .home-premium-minimal a {
+  color: var(--be-mint);
+}
+
+#root .experience-content .home-premium-minimal a:hover {
+  color: var(--be-teal);
+}
+
+/* Product preview — preserve its layout, unify its appearance */
+#root .experience-content .home-product-preview {
+  background: linear-gradient(
+    145deg,
+    rgba(19, 47, 29, .94),
+    rgba(5, 17, 10, .96)
+  ) !important;
+  border: 1px solid var(--be-border) !important;
+  box-shadow: 0 25px 85px rgba(0, 0, 0, .35), var(--be-glow) !important;
+}
+
+#root .experience-content :is(
+  .home-preview-window,
+  .home-preview-main,
+  .home-preview-sidebar,
+  .home-preview-stats > div,
+  .home-preview-schedule
+) {
+  background-color: rgba(8, 25, 15, .88) !important;
+  border-color: var(--be-border) !important;
+  color: var(--be-text) !important;
+}
+
+/* Shared cards and panels across the application */
+#root .experience-content :is(
+  .panel,
+  .stat-card,
+  .booking-card,
+  .service-card,
+  .staff-card,
+  .weekly-activity,
+  .empty-state,
+  .calendar-panel,
+  .table-panel,
+  .notification-popover,
+  .customer-card,
+  .booking-panel,
+  .settings-card,
+  .profile-card
+) {
+  background: linear-gradient(
+    145deg,
+    rgba(17, 42, 26, .91),
+    rgba(7, 20, 12, .94)
+  ) !important;
+  border-color: var(--be-border) !important;
+  color: var(--be-text) !important;
+  box-shadow: 0 14px 48px rgba(0, 0, 0, .20);
+}
+
+/* Authentication and modal surfaces */
+#root .experience-content :is(
+  .auth-form,
+  .auth-card,
+  .auth-aside,
+  .modal-content,
+  .dialog,
+  .form-card
+) {
+  color: var(--be-text);
+  background-color: rgba(8, 24, 14, .94);
+  border-color: var(--be-border);
+}
+
+#root .experience-content :is(
+  .auth-form h1,
+  .auth-form h2,
+  .auth-form h3,
+  .auth-aside h1,
+  .auth-aside h2
+) {
+  color: var(--be-text) !important;
+}
+
+#root .experience-content :is(
+  .auth-form p,
+  .auth-aside p,
+  .auth-form small
+) {
+  color: var(--be-muted) !important;
+}
+
+/* Forms — readable fields */
+#root .experience-content :is(input, select, textarea) {
+  background: rgba(3, 14, 8, .88) !important;
+  color: #F0FFF4 !important;
+  border: 1px solid rgba(140, 255, 190, .23) !important;
+  border-radius: 12px;
+}
+
+#root .experience-content :is(input, select, textarea):focus {
+  border-color: var(--be-teal) !important;
+  box-shadow: 0 0 0 3px rgba(97, 230, 206, .12) !important;
+  outline: none;
+}
+
+#root .experience-content :is(input, textarea)::placeholder {
+  color: rgba(205, 225, 210, .48) !important;
+}
+
+/* Buttons — retain dimensions and interaction behavior */
+#root .experience-content :is(
+  .primary-button,
+  .home-primary-cta,
+  .quick-action,
+  button.primary,
+  .auth-form button[type="submit"]
+) {
+  background: linear-gradient(110deg, #A7F5C5, #61E6CE) !important;
+  color: #06140B !important;
+  border-color: rgba(180, 255, 210, .48) !important;
+  box-shadow: 0 8px 28px rgba(65, 220, 145, .17);
+}
+
+#root .experience-content button:focus-visible,
+#root .experience-content a:focus-visible {
+  outline: 2px solid var(--be-teal);
+  outline-offset: 3px;
+}
+
+/* Dashboard navigation */
+#root .experience-content .app-shell :is(.sidebar, .topbar) {
+  background: rgba(5, 16, 9, .91) !important;
+  border-color: var(--be-border) !important;
+  backdrop-filter: blur(22px);
+}
+
+#root .experience-content .app-shell .sidebar a {
+  color: var(--be-muted);
+}
+
+#root .experience-content .app-shell .sidebar a.active {
+  color: var(--be-mint) !important;
+  background: rgba(91, 220, 143, .12) !important;
+}
+
+/* Status accents */
+#root .experience-content :is(.success, .status-success) {
+  color: var(--be-mint);
+}
+
+#root .experience-content :is(.warning, .status-warning) {
+  color: var(--be-gold);
+}
+
+/* Remove old lavender/ivory accents without altering layout */
+#root .experience-content :is(
+  .brand,
+  .brand-mark,
+  .eyebrow,
+  .section-label
+) {
+  color: var(--be-mint);
+}
+
+#root .experience-content :is(
+  .stat-card,
+  .booking-card,
+  .panel,
+  .service-card,
+  .staff-card
+) :is(h1, h2, h3, h4, strong) {
+  color: var(--be-text) !important;
+}
+
+/* Responsive safety */
+@media (max-width: 800px) {
+  #root .experience-content .home-layout.home-premium-minimal {
+    background:
+      radial-gradient(ellipse at 50% 20%, rgba(71, 220, 139, .12), transparent 48%),
+      linear-gradient(145deg, rgba(4, 13, 8, .96), rgba(8, 25, 15, .90)) !important;
+  }
+
+  #root .experience-content :is(.panel, .stat-card, .booking-card) {
+    backdrop-filter: blur(12px);
+  }
+}
+
+/* Motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  #root .experience-content *,
+  #root .experience-content *::before,
+  #root .experience-content *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* =========================================================
+   BOOKEASY FUTURE 2100 — ACTUAL HERO + ROOT THEME REPAIR
+   ========================================================= */
+
+html,
+body,
+#root {
+  min-height: 100%;
+  color-scheme: dark;
+  background: #06100b !important;
+  color: #eafff0 !important;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 12% 18%, rgba(37, 135, 78, .23), transparent 38%),
+    radial-gradient(ellipse at 88% 75%, rgba(29, 151, 139, .15), transparent 42%),
+    linear-gradient(135deg, #07130c 0%, #091b12 48%, #050d09 100%) !important;
+  background-attachment: fixed !important;
+}
+
+#root {
+  isolation: isolate;
+  overflow-x: clip;
+}
+
+#root .experience-content {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  background: transparent !important;
+}
+
+#root .ambient-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 1 !important;
+}
+
+#bookeasy-ambient-canvas {
+  width: 100%;
+  height: 100%;
+  opacity: .95;
+}
+
+/* Hero layout */
+#root .home-layout.home-premium-minimal {
+  min-height: 100vh;
+  color: #eafff0 !important;
+  background: transparent !important;
+}
+
+#root .home-showcase {
+  width: min(1500px, calc(100% - 64px));
+  margin-inline: auto;
+}
+
+#root .home-hero {
+  display: grid;
+  grid-template-columns: minmax(0, .92fr) minmax(420px, 1.08fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 82px);
+  min-height: min(780px, calc(100vh - 100px));
+  padding-block: clamp(48px, 8vh, 100px);
+}
+
+#root .home-hero-copy {
+  position: relative;
+  z-index: 3;
+}
+
+#root .home-hero-copy h1 {
+  color: #f0fff4 !important;
+  text-shadow: 0 8px 45px rgba(0,0,0,.32);
+}
+
+#root .home-hero-copy h1 em {
+  color: #8af0b2 !important;
+  background: linear-gradient(100deg, #d9ffe5, #72e8a4 48%, #73e5d0);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+#root .home-hero-copy > p {
+  color: #b4cdbd !important;
+}
+
+/* Actual existing HTML hero scene */
+#root .hf-hero-stage {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: clamp(420px, 43vw, 650px);
+  overflow: hidden;
+  border: 1px solid rgba(133, 255, 183, .22);
+  border-radius: 34px;
+  background:
+    radial-gradient(ellipse at 50% 48%, rgba(67, 190, 117, .22), transparent 43%),
+    radial-gradient(ellipse at 75% 20%, rgba(47, 189, 169, .12), transparent 38%),
+    linear-gradient(145deg, rgba(12, 36, 23, .88), rgba(4, 15, 10, .96)) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.09),
+    inset 0 0 80px rgba(61, 190, 119, .08),
+    0 35px 100px rgba(0,0,0,.42),
+    0 0 65px rgba(58, 210, 132, .09);
+}
+
+#root .hf-hero-stage::before,
+#root .hf-hero-stage::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 75%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(55px);
+}
+
+#root .hf-hero-stage::before {
+  top: -38%;
+  left: -20%;
+  background: rgba(67, 220, 126, .16);
+  animation: hf-stage-glow 11s ease-in-out infinite alternate;
+}
+
+#root .hf-hero-stage::after {
+  right: -25%;
+  bottom: -42%;
+  background: rgba(44, 197, 180, .15);
+  animation: hf-stage-glow 14s ease-in-out infinite alternate-reverse;
+}
+
+#root .hf-scene {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  perspective: 900px;
+}
+
+#root .hf-halo {
+  position: absolute;
+  width: 65%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid rgba(153, 255, 193, .18);
+  box-shadow:
+    0 0 45px rgba(75, 224, 139, .12),
+    inset 0 0 45px rgba(75, 224, 139, .08);
+  background: radial-gradient(circle, rgba(68, 191, 111, .13), transparent 68%);
+  animation: hf-halo-pulse 7s ease-in-out infinite;
+}
+
+#root .hf-orbit {
+  position: absolute;
+  width: 76%;
+  height: 31%;
+  border: 1px solid rgba(142, 246, 184, .38);
+  border-radius: 50%;
+  box-shadow: 0 0 24px rgba(87, 221, 143, .10);
+}
+
+#root .hf-orbit-one {
+  transform: rotate(-28deg);
+  animation: hf-orbit-one 16s linear infinite;
+}
+
+#root .hf-orbit-two {
+  width: 68%;
+  height: 44%;
+  border-color: rgba(96, 220, 201, .32);
+  transform: rotate(55deg);
+  animation: hf-orbit-two 19s linear infinite;
+}
+
+#root .hf-orb {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+#root .hf-orb-main {
+  width: clamp(116px, 15vw, 190px);
+  aspect-ratio: 1;
+  z-index: 2;
+  color: #e8fff0;
+  font-size: clamp(48px, 7vw, 82px);
+  font-weight: 900;
+  letter-spacing: -.1em;
+  padding-right: .1em;
+  background:
+    radial-gradient(circle at 30% 23%, rgba(226,255,236,.8), transparent 13%),
+    radial-gradient(circle at 35% 25%, #62db9a, #176b46 48%, #092719 78%);
+  border: 1px solid rgba(190, 255, 210, .65);
+  box-shadow:
+    0 0 35px rgba(75, 229, 139, .45),
+    0 0 100px rgba(75, 229, 139, .25),
+    inset -15px -18px 35px rgba(0,0,0,.42),
+    inset 8px 8px 24px rgba(255,255,255,.22);
+  animation: hf-orb-float 6s ease-in-out infinite;
+}
+
+#root .hf-orb-small {
+  width: 38px;
+  aspect-ratio: 1;
+  top: 24%;
+  right: 24%;
+  background: radial-gradient(circle at 30% 25%, #e1fff0, #54dca0 45%, #16704c);
+  box-shadow: 0 0 35px rgba(95, 255, 177, .55);
+  animation: hf-orb-small 8s ease-in-out infinite;
+}
+
+#root .hf-orb-tiny {
+  width: 19px;
+  aspect-ratio: 1;
+  bottom: 24%;
+  left: 24%;
+  background: radial-gradient(circle at 30% 25%, #e5fff7, #63dccc 55%, #168e80);
+  box-shadow: 0 0 26px rgba(87, 225, 209, .55);
+  animation: hf-orb-small 6s ease-in-out infinite reverse;
+}
+
+#root .hf-particle {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #b9ffd0;
+  box-shadow: 0 0 15px 4px rgba(116, 255, 169, .5);
+  animation: hf-particle-drift 7s ease-in-out infinite;
+}
+
+#root .hf-p1 { top: 22%; left: 28%; }
+#root .hf-p2 { top: 68%; left: 22%; animation-delay: -2s; }
+#root .hf-p3 { top: 30%; right: 18%; animation-delay: -4s; }
+#root .hf-p4 { bottom: 19%; right: 29%; animation-delay: -1s; }
+
+#root .hf-floating-card {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-width: min(220px, 43%);
+  padding: 15px 18px;
+  border: 1px solid rgba(170, 255, 201, .24);
+  border-radius: 17px;
+  color: #eafff0;
+  background: linear-gradient(145deg, rgba(17, 53, 34, .88), rgba(5, 23, 15, .91));
+  box-shadow: 0 18px 48px rgba(0,0,0,.35), inset 0 1px rgba(255,255,255,.08);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  animation: hf-card-float 7s ease-in-out infinite;
+}
+
+#root .hf-floating-card > span:not(.hf-live-dot) {
+  color: #91e8b3;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .13em;
+}
+
+#root .hf-floating-card strong {
+  color: #f0fff4;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+#root .hf-card-top {
+  top: 10%;
+  left: 7%;
+}
+
+#root .hf-card-left {
+  bottom: 17%;
+  left: 5%;
+  animation-delay: -2.5s;
+}
+
+#root .hf-card-right {
+  right: 5%;
+  bottom: 23%;
+  animation-delay: -4s;
+}
+
+#root .hf-card-icon {
+  color: #f1d98c !important;
+  font-size: 19px !important;
+}
+
+#root .hf-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #7dffad;
+  box-shadow: 0 0 14px #7dffad;
+  animation: hf-live-pulse 1.8s ease-in-out infinite;
+}
+
+#root .hf-stage-caption {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(177, 229, 192, .55);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .25em;
+  white-space: nowrap;
+}
+
+/* Animations */
+@keyframes hf-stage-glow {
+  from { transform: translate3d(-12px, 0, 0) scale(.9); opacity: .55; }
+  to { transform: translate3d(20px, 15px, 0) scale(1.12); opacity: 1; }
+}
+
+@keyframes hf-halo-pulse {
+  0%, 100% { transform: scale(.94); opacity: .55; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+
+@keyframes hf-orbit-one {
+  from { transform: rotate(-28deg); }
+  to { transform: rotate(332deg); }
+}
+
+@keyframes hf-orbit-two {
+  from { transform: rotate(55deg); }
+  to { transform: rotate(-305deg); }
+}
+
+@keyframes hf-orb-float {
+  0%, 100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-13px) rotate(5deg); }
+}
+
+@keyframes hf-orb-small {
+  0%, 100% { transform: translate3d(0,0,0); }
+  50% { transform: translate3d(12px,-17px,0); }
+}
+
+@keyframes hf-particle-drift {
+  0%, 100% { transform: translate3d(0,0,0); opacity: .35; }
+  50% { transform: translate3d(12px,-24px,0); opacity: 1; }
+}
+
+@keyframes hf-card-float {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-9px) rotate(1deg); }
+}
+
+@keyframes hf-live-pulse {
+  0%, 100% { opacity: .55; box-shadow: 0 0 5px #7dffad; }
+  50% { opacity: 1; box-shadow: 0 0 17px #7dffad; }
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  #root .home-showcase {
+    width: min(100% - 36px, 720px);
+  }
+
+  #root .home-hero {
+    grid-template-columns: 1fr;
+    gap: 35px;
+    min-height: auto;
+    padding-block: 55px;
+  }
+
+  #root .hf-hero-stage {
+    min-height: 470px;
+  }
+}
+
+@media (max-width: 600px) {
+  #root .home-showcase {
+    width: calc(100% - 28px);
+  }
+
+  #root .home-hero {
+    padding-top: 35px;
+    gap: 28px;
+  }
+
+  #root .hf-hero-stage {
+    min-height: 390px;
+    border-radius: 23px;
+  }
+
+  #root .hf-floating-card {
+    padding: 10px 12px;
+    max-width: 45%;
+  }
+
+  #root .hf-floating-card strong {
+    font-size: 11px;
+  }
+
+  #root .hf-card-top { top: 7%; left: 4%; }
+  #root .hf-card-left { bottom: 13%; left: 3%; }
+  #root .hf-card-right { right: 3%; bottom: 18%; }
+
+  #root .hf-stage-caption {
+    bottom: 13px;
+    font-size: 7px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #root .hf-hero-stage *,
+  #root .hf-hero-stage::before,
+  #root .hf-hero-stage::after {
+    animation: none !important;
+  }
+}
+
+
+/* =========================================================
+   BOOKEASY — LUMINOUS CREAM / EMERALD / COFFEE 2100
+   Global visual system — December 2026
+   ========================================================= */
+
+:root {
+  color-scheme: light !important;
+  --be-cream: #F7F1E6;
+  --be-ivory: #FFFCF5;
+  --be-white: #FFFFFF;
+  --be-ink: #26372D;
+  --be-muted: #68766B;
+  --be-green: #47764D;
+  --be-emerald: #285D43;
+  --be-mint: #DCEBDD;
+  --be-gold: #C79B45;
+  --be-coffee: #75513D;
+  --be-line: rgba(73, 104, 76, .16);
+  --be-shadow: 0 18px 55px rgba(74, 83, 55, .10);
+}
+
+html, body, #root {
+  min-height: 100%;
+  color: var(--be-ink) !important;
+  background: var(--be-cream) !important;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(255,255,255,.98), transparent 34%),
+    radial-gradient(ellipse at 88% 18%, rgba(207,232,207,.58), transparent 38%),
+    linear-gradient(135deg, #FFFCF5 0%, #F4F0E4 48%, #E8F0E5 100%) !important;
+  background-attachment: fixed !important;
+}
+
+#root .ambient-layer {
+  opacity: .30 !important;
+  background:
+    radial-gradient(ellipse at 18% 20%, rgba(190,230,190,.48), transparent 42%),
+    radial-gradient(ellipse at 82% 30%, rgba(255,255,255,.88), transparent 45%),
+    linear-gradient(135deg, #F9F4E9, #E9F1E7) !important;
+}
+
+#root .ambient-layer canvas {
+  opacity: .34 !important;
+  mix-blend-mode: multiply !important;
+}
+
+#root .experience-content {
+  color: var(--be-ink) !important;
+  background: transparent !important;
+}
+
+/* Logo image replaces the temporary B letter */
+#root .brand-mark {
+  overflow: hidden !important;
+  background: transparent !important;
+  border-radius: 11px !important;
+  box-shadow: 0 5px 16px rgba(91, 73, 51, .15) !important;
+}
+
+#root .brand-mark img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+
+#root .hf-orb-main {
+  overflow: hidden !important;
+  background: rgba(255,255,255,.84) !important;
+  border: 1px solid rgba(255,255,255,.95) !important;
+  box-shadow:
+    0 0 25px rgba(255,255,255,.95),
+    0 0 70px rgba(126,190,126,.38),
+    0 24px 70px rgba(78,105,66,.18) !important;
+}
+
+#root .hf-orb-main img {
+  display: block !important;
+  width: 72% !important;
+  height: 72% !important;
+  object-fit: contain !important;
+  border-radius: 24% !important;
+  filter: drop-shadow(0 8px 18px rgba(70,80,54,.18));
+}
+
+#root .home-auth-modal-mark {
+  overflow: hidden !important;
+  background: transparent !important;
+}
+
+#root .home-auth-modal-mark img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  border-radius: inherit !important;
+}
+
+/* Homepage: luminous cream atmosphere */
+#root .experience-content .home-layout.home-premium-minimal {
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: hidden !important;
+  color: var(--be-ink) !important;
+  background:
+    radial-gradient(ellipse at 50% 12%, rgba(255,255,255,.98), transparent 48%),
+    radial-gradient(ellipse at 78% 58%, rgba(207,235,207,.62), transparent 43%),
+    radial-gradient(ellipse at 10% 78%, rgba(238,222,193,.52), transparent 42%),
+    linear-gradient(145deg, #FFFCF5 0%, #F6F0E4 50%, #EAF2E8 100%) !important;
+}
+
+#root .home-layout.home-premium-minimal::before {
+  content: "" !important;
+  position: absolute !important;
+  z-index: -1 !important;
+  inset: -20% !important;
+  pointer-events: none !important;
+  background:
+    repeating-conic-gradient(
+      from 12deg at 50% 42%,
+      rgba(255,255,255,0) 0deg 9deg,
+      rgba(255,255,255,.42) 9.5deg 10.4deg,
+      rgba(255,255,255,0) 11deg 19deg
+    ),
+    radial-gradient(ellipse at 50% 42%, rgba(255,255,255,.95), transparent 54%) !important;
+  opacity: .68 !important;
+  animation: be-sun-rays 42s linear infinite !important;
+}
+
+#root .home-layout.home-premium-minimal::after {
+  content: "" !important;
+  position: absolute !important;
+  z-index: -1 !important;
+  inset: 0 !important;
+  pointer-events: none !important;
+  background:
+    radial-gradient(circle at 12% 22%, rgba(255,255,255,.9) 0 3px, transparent 5px),
+    radial-gradient(circle at 84% 17%, rgba(176,218,174,.55) 0 5px, transparent 8px),
+    radial-gradient(circle at 72% 78%, rgba(255,255,255,.9) 0 4px, transparent 7px),
+    radial-gradient(circle at 28% 82%, rgba(201,169,112,.25) 0 3px, transparent 6px) !important;
+  background-size: 190px 190px, 260px 260px, 220px 220px, 300px 300px !important;
+  animation: be-bubbles-drift 24s ease-in-out infinite alternate !important;
+}
+
+#root .home-header,
+#root .home-showcase,
+#root .home-hero {
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+#root .home-header {
+  background: rgba(255,252,245,.62) !important;
+  border-bottom: 1px solid rgba(88,119,82,.12) !important;
+  backdrop-filter: blur(20px) saturate(145%) !important;
+}
+
+#root .home-header .brand,
+#root .home-header .brand > span:last-child,
+#root .home-header .brand > span:last-child span {
+  color: var(--be-emerald) !important;
+}
+
+#root .home-login {
+  color: var(--be-emerald) !important;
+}
+
+#root .home-nav-cta,
+#root .home-primary-cta {
+  color: #fff !important;
+  background: linear-gradient(115deg, #47794E, #285D43 58%, #8A7546) !important;
+  border: 1px solid rgba(255,255,255,.62) !important;
+  box-shadow: 0 12px 30px rgba(55,105,66,.22), inset 0 1px rgba(255,255,255,.35) !important;
+}
+
+#root .home-showcase,
+#root .home-hero,
+#root .home-hero-copy {
+  color: var(--be-ink) !important;
+}
+
+#root .home-hero h1,
+#root .home-hero h1 em {
+  color: #294A36 !important;
+  text-shadow: 0 2px 25px rgba(255,255,255,.65) !important;
+}
+
+#root .home-hero p,
+#root .home-kicker,
+#root .hf-stage-caption {
+  color: #657568 !important;
+}
+
+#root .hf-hero-stage {
+  position: relative !important;
+  overflow: hidden !important;
+  isolation: isolate !important;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(255,255,255,.98), transparent 38%),
+    radial-gradient(ellipse at 18% 24%, rgba(207,235,207,.88), transparent 45%),
+    radial-gradient(ellipse at 85% 78%, rgba(236,219,185,.72), transparent 42%),
+    linear-gradient(145deg, #FFFEFA, #E9F2E7 54%, #F5EBDD) !important;
+  border: 1px solid rgba(255,255,255,.95) !important;
+  box-shadow: 0 25px 85px rgba(91,111,76,.17), inset 0 1px 0 #fff !important;
+}
+
+#root .hf-hero-stage::before {
+  background:
+    repeating-conic-gradient(from 0deg at 50% 50%,
+      transparent 0deg 12deg,
+      rgba(255,255,255,.65) 12.5deg 13.5deg,
+      transparent 14deg 25deg) !important;
+  opacity: .68 !important;
+  animation: be-stage-rays 35s linear infinite !important;
+}
+
+#root .hf-hero-stage::after {
+  background:
+    radial-gradient(ellipse at 50% 50%, transparent 28%, rgba(255,255,255,.62) 72%, transparent 100%),
+    linear-gradient(120deg, transparent 20%, rgba(255,255,255,.55) 48%, transparent 72%) !important;
+  opacity: .8 !important;
+  animation: be-wave-light 9s ease-in-out infinite alternate !important;
+}
+
+#root .hf-scene {
+  filter: saturate(1.12) !important;
+}
+
+#root .hf-halo {
+  background: radial-gradient(circle, rgba(255,255,255,.98), rgba(191,225,187,.42) 42%, transparent 72%) !important;
+  box-shadow: 0 0 90px rgba(255,255,255,.85) !important;
+}
+
+#root .hf-orbit {
+  border-color: rgba(94,145,91,.38) !important;
+  box-shadow: 0 0 25px rgba(255,255,255,.7) !important;
+}
+
+#root .hf-orb-small,
+#root .hf-orb-tiny {
+  background: radial-gradient(circle at 30% 25%, #fff, #D8EBD5 55%, #9EC69B) !important;
+  border: 1px solid rgba(255,255,255,.9) !important;
+  box-shadow: 0 12px 35px rgba(77,116,72,.19), 0 0 28px rgba(255,255,255,.9) !important;
+}
+
+#root .hf-particle {
+  background: #fff !important;
+  box-shadow: 0 0 12px #fff, 0 0 25px rgba(126,190,126,.8) !important;
+}
+
+#root .hf-floating-card {
+  color: #314B38 !important;
+  background: rgba(255,255,255,.78) !important;
+  border: 1px solid rgba(255,255,255,.96) !important;
+  box-shadow: 0 14px 38px rgba(77,95,65,.14), inset 0 1px rgba(255,255,255,.95) !important;
+  backdrop-filter: blur(22px) saturate(150%) !important;
+}
+
+#root .hf-floating-card strong,
+#root .hf-floating-card > span:not(.hf-live-dot) {
+  color: #38543D !important;
+}
+
+/* Dashboard: bright surfaces and readable contrast */
+#root .experience-content .app-shell {
+  color: var(--be-ink) !important;
+  background:
+    radial-gradient(ellipse at 85% 0%, rgba(222,239,218,.48), transparent 38%),
+    linear-gradient(135deg, #FBF8F0, #F1F1E6 58%, #EAF1E7) !important;
+}
+
+#root .experience-content .app-shell .sidebar {
+  color: var(--be-ink) !important;
+  background: rgba(255,253,247,.96) !important;
+  border-right: 1px solid rgba(81,112,78,.17) !important;
+  box-shadow: 10px 0 36px rgba(70,88,60,.06) !important;
+  backdrop-filter: blur(22px) !important;
+}
+
+#root .experience-content .app-shell .sidebar .brand,
+#root .experience-content .app-shell .sidebar .brand-text,
+#root .experience-content .app-shell .sidebar .brand-text span {
+  color: #315C40 !important;
+}
+
+#root .experience-content .app-shell .workspace-switcher {
+  color: #354A38 !important;
+  background: linear-gradient(120deg, #F0F5E9, #FFFDF6) !important;
+  border: 1px solid rgba(91,130,83,.19) !important;
+  box-shadow: 0 7px 22px rgba(85,111,73,.07) !important;
+}
+
+#root .experience-content .workspace-switcher strong,
+#root .experience-content .workspace-switcher small,
+#root .experience-content .nav-caption,
+#root .experience-content .sidebar-footer,
+#root .experience-content .user-row,
+#root .experience-content .user-row strong,
+#root .experience-content .user-row small {
+  color: #405744 !important;
+}
+
+#root .experience-content .app-shell .nav-item {
+  color: #4B5D4D !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: 13px !important;
+}
+
+#root .experience-content .app-shell .nav-item:hover {
+  color: #285D43 !important;
+  background: #EDF4E9 !important;
+  border-color: rgba(91,137,83,.16) !important;
+}
+
+#root .experience-content .app-shell .nav-item.active {
+  color: #24583C !important;
+  background: linear-gradient(105deg, #E1EFDF, #F6F8ED) !important;
+  border-color: rgba(91,137,83,.25) !important;
+  box-shadow: 0 6px 20px rgba(82,126,77,.09) !important;
+}
+
+#root .experience-content .app-shell .nav-item.active::before {
+  background: linear-gradient(180deg, #4E965C, #B9944E) !important;
+  box-shadow: 0 0 14px rgba(93,157,91,.32) !important;
+}
+
+#root .experience-content .app-shell .nav-item b {
+  color: #315D3E !important;
+  background: #DCEBDD !important;
+}
+
+#root .experience-content .app-shell .topbar {
+  color: var(--be-ink) !important;
+  background: rgba(255,253,247,.82) !important;
+  border-bottom: 1px solid rgba(81,112,78,.14) !important;
+  backdrop-filter: blur(20px) !important;
+}
+
+#root .experience-content .app-shell .breadcrumbs,
+#root .experience-content .app-shell .breadcrumbs strong,
+#root .experience-content .app-shell .connection-dot {
+  color: #526553 !important;
+}
+
+/* Every dashboard card, banner and data surface */
+#root .experience-content .app-shell :is(
+  .panel, .stat-card, .customer-card, .service-card, .staff-card,
+  .booking-card, .table-panel, .form-panel, .settings-list,
+  .link-banner, .available-banner, .calendar-panel,
+  .customer-appointment, .booking-url, .search-box
+) {
+  color: #304436 !important;
+  background: rgba(255,255,251,.91) !important;
+  border-color: rgba(91,119,83,.17) !important;
+  box-shadow: 0 12px 35px rgba(70,89,61,.065) !important;
+}
+
+#root .experience-content .app-shell :is(
+  h1, h2, h3, h4, strong, label, th, td,
+  .panel-heading, .page-header, .appointment-info
+) {
+  color: #304436 !important;
+}
+
+#root .experience-content .app-shell :is(
+  p, small, .muted, .page-header p, .panel-heading p,
+  .appointment-info span, .connection-dot
+) {
+  color: #68786A !important;
+}
+
+#root .experience-content .app-shell :is(input, textarea, select) {
+  color: #304436 !important;
+  background: #FFFEFA !important;
+  border: 1px solid rgba(91,119,83,.24) !important;
+}
+
+#root .experience-content .app-shell :is(input, textarea, select)::placeholder {
+  color: #899589 !important;
+}
+
+#root .experience-content .app-shell :is(th, td) {
+  border-color: rgba(91,119,83,.13) !important;
+}
+
+#root .experience-content .app-shell th {
+  background: #F1F5EC !important;
+}
+
+#root .experience-content .app-shell .primary-button {
+  color: #fff !important;
+  background: linear-gradient(115deg, #47794E, #285D43) !important;
+  border-color: #47794E !important;
+}
+
+#root .experience-content .app-shell .outline-button {
+  color: #315D40 !important;
+  background: #F7F8F0 !important;
+  border-color: rgba(78,125,75,.3) !important;
+}
+
+#root .experience-content .app-shell .sidebar-collapse,
+#root .experience-content .app-shell .icon-button {
+  color: #456348 !important;
+}
+
+/* Open menu should feel like a bright workspace */
+#root .experience-content .sidebar-scrim {
+  background: rgba(38,54,39,.32) !important;
+  backdrop-filter: blur(5px) !important;
+}
+
+#root .experience-content .app-shell .sidebar-footer .public-link {
+  color: #386444 !important;
+  border-color: rgba(91,119,83,.18) !important;
+}
+
+#root .experience-content .app-shell .sidebar .user-row {
+  background: #F2F5EC !important;
+  border: 1px solid rgba(91,119,83,.12) !important;
+  border-radius: 13px !important;
+}
+
+/* Public booking, customer and authentication surfaces */
+#root .experience-content :is(.public-page, .customer-page, .auth-layout) {
+  color: var(--be-ink) !important;
+  background:
+    radial-gradient(ellipse at 82% 10%, rgba(214,235,211,.5), transparent 42%),
+    linear-gradient(140deg, #FFFCF5, #F2F0E5 62%, #E8F0E6) !important;
+}
+
+#root .experience-content :is(.public-header, .customer-header) {
+  color: #31563C !important;
+  background: rgba(255,253,247,.86) !important;
+  border-color: var(--be-line) !important;
+  backdrop-filter: blur(18px) !important;
+}
+
+#root .experience-content .auth-form-wrap,
+#root .experience-content .auth-form {
+  color: #304436 !important;
+}
+
+#root .experience-content .auth-form :is(h1,h2,h3,label,p) {
+  color: #304436 !important;
+}
+
+#root .experience-content .auth-form input {
+  color: #304436 !important;
+  background: #fffefa !important;
+  border-color: rgba(91,119,83,.25) !important;
+}
+
+/* Living light: rays, floating bubbles and flowing highlights */
+@keyframes be-sun-rays {
+  from { transform: rotate(0deg) scale(1.04); }
+  to { transform: rotate(360deg) scale(1.04); }
+}
+
+@keyframes be-stage-rays {
+  from { transform: rotate(0deg) scale(1.12); }
+  to { transform: rotate(-360deg) scale(1.12); }
+}
+
+@keyframes be-bubbles-drift {
+  0% { transform: translate3d(0,0,0); }
+  50% { transform: translate3d(1.2%, -1.5%, 0); }
+  100% { transform: translate3d(-1%, 1.2%, 0); }
+}
+
+@keyframes be-wave-light {
+  0% { transform: translateX(-3%) scale(1); opacity: .45; }
+  100% { transform: translateX(3%) scale(1.06); opacity: .9; }
+}
+
+@media (max-width: 800px) {
+  #root .experience-content .app-shell .sidebar {
+    background: rgba(255,253,247,.985) !important;
+    box-shadow: 18px 0 55px rgba(47,67,45,.18) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #root .home-layout.home-premium-minimal::before,
+  #root .home-layout.home-premium-minimal::after,
+  #root .hf-hero-stage::before,
+  #root .hf-hero-stage::after {
+    animation: none !important;
+  }
+}
+
+/* =========================================================
+   BOOKEASY — LUMINOUS CREAM / EMERALD / COFFEE 2100
+   Global visual system — December 2026
+   ========================================================= */
+
+:root {
+  color-scheme: light !important;
+  --be-cream: #F7F1E6;
+  --be-ivory: #FFFCF5;
+  --be-white: #FFFFFF;
+  --be-ink: #26372D;
+  --be-muted: #68766B;
+  --be-green: #47764D;
+  --be-emerald: #285D43;
+  --be-mint: #DCEBDD;
+  --be-gold: #C79B45;
+  --be-coffee: #75513D;
+  --be-line: rgba(73, 104, 76, .16);
+  --be-shadow: 0 18px 55px rgba(74, 83, 55, .10);
+}
+
+html, body, #root {
+  min-height: 100%;
+  color: var(--be-ink) !important;
+  background: var(--be-cream) !important;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(255,255,255,.98), transparent 34%),
+    radial-gradient(ellipse at 88% 18%, rgba(207,232,207,.58), transparent 38%),
+    linear-gradient(135deg, #FFFCF5 0%, #F4F0E4 48%, #E8F0E5 100%) !important;
+  background-attachment: fixed !important;
+}
+
+#root .ambient-layer {
+  opacity: .30 !important;
+  background:
+    radial-gradient(ellipse at 18% 20%, rgba(190,230,190,.48), transparent 42%),
+    radial-gradient(ellipse at 82% 30%, rgba(255,255,255,.88), transparent 45%),
+    linear-gradient(135deg, #F9F4E9, #E9F1E7) !important;
+}
+
+#root .ambient-layer canvas {
+  opacity: .34 !important;
+  mix-blend-mode: multiply !important;
+}
+
+#root .experience-content {
+  color: var(--be-ink) !important;
+  background: transparent !important;
+}
+
+/* Logo image replaces the temporary B letter */
+#root .brand-mark {
+  overflow: hidden !important;
+  background: transparent !important;
+  border-radius: 11px !important;
+  box-shadow: 0 5px 16px rgba(91, 73, 51, .15) !important;
+}
+
+#root .brand-mark img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+
+#root .hf-orb-main {
+  overflow: hidden !important;
+  background: rgba(255,255,255,.84) !important;
+  border: 1px solid rgba(255,255,255,.95) !important;
+  box-shadow:
+    0 0 25px rgba(255,255,255,.95),
+    0 0 70px rgba(126,190,126,.38),
+    0 24px 70px rgba(78,105,66,.18) !important;
+}
+
+#root .hf-orb-main img {
+  display: block !important;
+  width: 72% !important;
+  height: 72% !important;
+  object-fit: contain !important;
+  border-radius: 24% !important;
+  filter: drop-shadow(0 8px 18px rgba(70,80,54,.18));
+}
+
+#root .home-auth-modal-mark {
+  overflow: hidden !important;
+  background: transparent !important;
+}
+
+#root .home-auth-modal-mark img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  border-radius: inherit !important;
+}
+
+/* Homepage: luminous cream atmosphere */
+#root .experience-content .home-layout.home-premium-minimal {
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: hidden !important;
+  color: var(--be-ink) !important;
+  background:
+    radial-gradient(ellipse at 50% 12%, rgba(255,255,255,.98), transparent 48%),
+    radial-gradient(ellipse at 78% 58%, rgba(207,235,207,.62), transparent 43%),
+    radial-gradient(ellipse at 10% 78%, rgba(238,222,193,.52), transparent 42%),
+    linear-gradient(145deg, #FFFCF5 0%, #F6F0E4 50%, #EAF2E8 100%) !important;
+}
+
+#root .home-layout.home-premium-minimal::before {
+  content: "" !important;
+  position: absolute !important;
+  z-index: -1 !important;
+  inset: -20% !important;
+  pointer-events: none !important;
+  background:
+    repeating-conic-gradient(
+      from 12deg at 50% 42%,
+      rgba(255,255,255,0) 0deg 9deg,
+      rgba(255,255,255,.42) 9.5deg 10.4deg,
+      rgba(255,255,255,0) 11deg 19deg
+    ),
+    radial-gradient(ellipse at 50% 42%, rgba(255,255,255,.95), transparent 54%) !important;
+  opacity: .68 !important;
+  animation: be-sun-rays 42s linear infinite !important;
+}
+
+#root .home-layout.home-premium-minimal::after {
+  content: "" !important;
+  position: absolute !important;
+  z-index: -1 !important;
+  inset: 0 !important;
+  pointer-events: none !important;
+  background:
+    radial-gradient(circle at 12% 22%, rgba(255,255,255,.9) 0 3px, transparent 5px),
+    radial-gradient(circle at 84% 17%, rgba(176,218,174,.55) 0 5px, transparent 8px),
+    radial-gradient(circle at 72% 78%, rgba(255,255,255,.9) 0 4px, transparent 7px),
+    radial-gradient(circle at 28% 82%, rgba(201,169,112,.25) 0 3px, transparent 6px) !important;
+  background-size: 190px 190px, 260px 260px, 220px 220px, 300px 300px !important;
+  animation: be-bubbles-drift 24s ease-in-out infinite alternate !important;
+}
+
+#root .home-header,
+#root .home-showcase,
+#root .home-hero {
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+#root .home-header {
+  background: rgba(255,252,245,.62) !important;
+  border-bottom: 1px solid rgba(88,119,82,.12) !important;
+  backdrop-filter: blur(20px) saturate(145%) !important;
+}
+
+#root .home-header .brand,
+#root .home-header .brand > span:last-child,
+#root .home-header .brand > span:last-child span {
+  color: var(--be-emerald) !important;
+}
+
+#root .home-login {
+  color: var(--be-emerald) !important;
+}
+
+#root .home-nav-cta,
+#root .home-primary-cta {
+  color: #fff !important;
+  background: linear-gradient(115deg, #47794E, #285D43 58%, #8A7546) !important;
+  border: 1px solid rgba(255,255,255,.62) !important;
+  box-shadow: 0 12px 30px rgba(55,105,66,.22), inset 0 1px rgba(255,255,255,.35) !important;
+}
+
+#root .home-showcase,
+#root .home-hero,
+#root .home-hero-copy {
+  color: var(--be-ink) !important;
+}
+
+#root .home-hero h1,
+#root .home-hero h1 em {
+  color: #294A36 !important;
+  text-shadow: 0 2px 25px rgba(255,255,255,.65) !important;
+}
+
+#root .home-hero p,
+#root .home-kicker,
+#root .hf-stage-caption {
+  color: #657568 !important;
+}
+
+#root .hf-hero-stage {
+  position: relative !important;
+  overflow: hidden !important;
+  isolation: isolate !important;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(255,255,255,.98), transparent 38%),
+    radial-gradient(ellipse at 18% 24%, rgba(207,235,207,.88), transparent 45%),
+    radial-gradient(ellipse at 85% 78%, rgba(236,219,185,.72), transparent 42%),
+    linear-gradient(145deg, #FFFEFA, #E9F2E7 54%, #F5EBDD) !important;
+  border: 1px solid rgba(255,255,255,.95) !important;
+  box-shadow: 0 25px 85px rgba(91,111,76,.17), inset 0 1px 0 #fff !important;
+}
+
+#root .hf-hero-stage::before {
+  background:
+    repeating-conic-gradient(from 0deg at 50% 50%,
+      transparent 0deg 12deg,
+      rgba(255,255,255,.65) 12.5deg 13.5deg,
+      transparent 14deg 25deg) !important;
+  opacity: .68 !important;
+  animation: be-stage-rays 35s linear infinite !important;
+}
+
+#root .hf-hero-stage::after {
+  background:
+    radial-gradient(ellipse at 50% 50%, transparent 28%, rgba(255,255,255,.62) 72%, transparent 100%),
+    linear-gradient(120deg, transparent 20%, rgba(255,255,255,.55) 48%, transparent 72%) !important;
+  opacity: .8 !important;
+  animation: be-wave-light 9s ease-in-out infinite alternate !important;
+}
+
+#root .hf-scene {
+  filter: saturate(1.12) !important;
+}
+
+#root .hf-halo {
+  background: radial-gradient(circle, rgba(255,255,255,.98), rgba(191,225,187,.42) 42%, transparent 72%) !important;
+  box-shadow: 0 0 90px rgba(255,255,255,.85) !important;
+}
+
+#root .hf-orbit {
+  border-color: rgba(94,145,91,.38) !important;
+  box-shadow: 0 0 25px rgba(255,255,255,.7) !important;
+}
+
+#root .hf-orb-small,
+#root .hf-orb-tiny {
+  background: radial-gradient(circle at 30% 25%, #fff, #D8EBD5 55%, #9EC69B) !important;
+  border: 1px solid rgba(255,255,255,.9) !important;
+  box-shadow: 0 12px 35px rgba(77,116,72,.19), 0 0 28px rgba(255,255,255,.9) !important;
+}
+
+#root .hf-particle {
+  background: #fff !important;
+  box-shadow: 0 0 12px #fff, 0 0 25px rgba(126,190,126,.8) !important;
+}
+
+#root .hf-floating-card {
+  color: #314B38 !important;
+  background: rgba(255,255,255,.78) !important;
+  border: 1px solid rgba(255,255,255,.96) !important;
+  box-shadow: 0 14px 38px rgba(77,95,65,.14), inset 0 1px rgba(255,255,255,.95) !important;
+  backdrop-filter: blur(22px) saturate(150%) !important;
+}
+
+#root .hf-floating-card strong,
+#root .hf-floating-card > span:not(.hf-live-dot) {
+  color: #38543D !important;
+}
+
+/* Dashboard: bright surfaces and readable contrast */
+#root .experience-content .app-shell {
+  color: var(--be-ink) !important;
+  background:
+    radial-gradient(ellipse at 85% 0%, rgba(222,239,218,.48), transparent 38%),
+    linear-gradient(135deg, #FBF8F0, #F1F1E6 58%, #EAF1E7) !important;
+}
+
+#root .experience-content .app-shell .sidebar {
+  color: var(--be-ink) !important;
+  background: rgba(255,253,247,.96) !important;
+  border-right: 1px solid rgba(81,112,78,.17) !important;
+  box-shadow: 10px 0 36px rgba(70,88,60,.06) !important;
+  backdrop-filter: blur(22px) !important;
+}
+
+#root .experience-content .app-shell .sidebar .brand,
+#root .experience-content .app-shell .sidebar .brand-text,
+#root .experience-content .app-shell .sidebar .brand-text span {
+  color: #315C40 !important;
+}
+
+#root .experience-content .app-shell .workspace-switcher {
+  color: #354A38 !important;
+  background: linear-gradient(120deg, #F0F5E9, #FFFDF6) !important;
+  border: 1px solid rgba(91,130,83,.19) !important;
+  box-shadow: 0 7px 22px rgba(85,111,73,.07) !important;
+}
+
+#root .experience-content .workspace-switcher strong,
+#root .experience-content .workspace-switcher small,
+#root .experience-content .nav-caption,
+#root .experience-content .sidebar-footer,
+#root .experience-content .user-row,
+#root .experience-content .user-row strong,
+#root .experience-content .user-row small {
+  color: #405744 !important;
+}
+
+#root .experience-content .app-shell .nav-item {
+  color: #4B5D4D !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: 13px !important;
+}
+
+#root .experience-content .app-shell .nav-item:hover {
+  color: #285D43 !important;
+  background: #EDF4E9 !important;
+  border-color: rgba(91,137,83,.16) !important;
+}
+
+#root .experience-content .app-shell .nav-item.active {
+  color: #24583C !important;
+  background: linear-gradient(105deg, #E1EFDF, #F6F8ED) !important;
+  border-color: rgba(91,137,83,.25) !important;
+  box-shadow: 0 6px 20px rgba(82,126,77,.09) !important;
+}
+
+#root .experience-content .app-shell .nav-item.active::before {
+  background: linear-gradient(180deg, #4E965C, #B9944E) !important;
+  box-shadow: 0 0 14px rgba(93,157,91,.32) !important;
+}
+
+#root .experience-content .app-shell .nav-item b {
+  color: #315D3E !important;
+  background: #DCEBDD !important;
+}
+
+#root .experience-content .app-shell .topbar {
+  color: var(--be-ink) !important;
+  background: rgba(255,253,247,.82) !important;
+  border-bottom: 1px solid rgba(81,112,78,.14) !important;
+  backdrop-filter: blur(20px) !important;
+}
+
+#root .experience-content .app-shell .breadcrumbs,
+#root .experience-content .app-shell .breadcrumbs strong,
+#root .experience-content .app-shell .connection-dot {
+  color: #526553 !important;
+}
+
+/* Every dashboard card, banner and data surface */
+#root .experience-content .app-shell :is(
+  .panel, .stat-card, .customer-card, .service-card, .staff-card,
+  .booking-card, .table-panel, .form-panel, .settings-list,
+  .link-banner, .available-banner, .calendar-panel,
+  .customer-appointment, .booking-url, .search-box
+) {
+  color: #304436 !important;
+  background: rgba(255,255,251,.91) !important;
+  border-color: rgba(91,119,83,.17) !important;
+  box-shadow: 0 12px 35px rgba(70,89,61,.065) !important;
+}
+
+#root .experience-content .app-shell :is(
+  h1, h2, h3, h4, strong, label, th, td,
+  .panel-heading, .page-header, .appointment-info
+) {
+  color: #304436 !important;
+}
+
+#root .experience-content .app-shell :is(
+  p, small, .muted, .page-header p, .panel-heading p,
+  .appointment-info span, .connection-dot
+) {
+  color: #68786A !important;
+}
+
+#root .experience-content .app-shell :is(input, textarea, select) {
+  color: #304436 !important;
+  background: #FFFEFA !important;
+  border: 1px solid rgba(91,119,83,.24) !important;
+}
+
+#root .experience-content .app-shell :is(input, textarea, select)::placeholder {
+  color: #899589 !important;
+}
+
+#root .experience-content .app-shell :is(th, td) {
+  border-color: rgba(91,119,83,.13) !important;
+}
+
+#root .experience-content .app-shell th {
+  background: #F1F5EC !important;
+}
+
+#root .experience-content .app-shell .primary-button {
+  color: #fff !important;
+  background: linear-gradient(115deg, #47794E, #285D43) !important;
+  border-color: #47794E !important;
+}
+
+#root .experience-content .app-shell .outline-button {
+  color: #315D40 !important;
+  background: #F7F8F0 !important;
+  border-color: rgba(78,125,75,.3) !important;
+}
+
+#root .experience-content .app-shell .sidebar-collapse,
+#root .experience-content .app-shell .icon-button {
+  color: #456348 !important;
+}
+
+/* Open menu should feel like a bright workspace */
+#root .experience-content .sidebar-scrim {
+  background: rgba(38,54,39,.32) !important;
+  backdrop-filter: blur(5px) !important;
+}
+
+#root .experience-content .app-shell .sidebar-footer .public-link {
+  color: #386444 !important;
+  border-color: rgba(91,119,83,.18) !important;
+}
+
+#root .experience-content .app-shell .sidebar .user-row {
+  background: #F2F5EC !important;
+  border: 1px solid rgba(91,119,83,.12) !important;
+  border-radius: 13px !important;
+}
+
+/* Public booking, customer and authentication surfaces */
+#root .experience-content :is(.public-page, .customer-page, .auth-layout) {
+  color: var(--be-ink) !important;
+  background:
+    radial-gradient(ellipse at 82% 10%, rgba(214,235,211,.5), transparent 42%),
+    linear-gradient(140deg, #FFFCF5, #F2F0E5 62%, #E8F0E6) !important;
+}
+
+#root .experience-content :is(.public-header, .customer-header) {
+  color: #31563C !important;
+  background: rgba(255,253,247,.86) !important;
+  border-color: var(--be-line) !important;
+  backdrop-filter: blur(18px) !important;
+}
+
+#root .experience-content .auth-form-wrap,
+#root .experience-content .auth-form {
+  color: #304436 !important;
+}
+
+#root .experience-content .auth-form :is(h1,h2,h3,label,p) {
+  color: #304436 !important;
+}
+
+#root .experience-content .auth-form input {
+  color: #304436 !important;
+  background: #fffefa !important;
+  border-color: rgba(91,119,83,.25) !important;
+}
+
+/* Living light: rays, floating bubbles and flowing highlights */
+@keyframes be-sun-rays {
+  from { transform: rotate(0deg) scale(1.04); }
+  to { transform: rotate(360deg) scale(1.04); }
+}
+
+@keyframes be-stage-rays {
+  from { transform: rotate(0deg) scale(1.12); }
+  to { transform: rotate(-360deg) scale(1.12); }
+}
+
+@keyframes be-bubbles-drift {
+  0% { transform: translate3d(0,0,0); }
+  50% { transform: translate3d(1.2%, -1.5%, 0); }
+  100% { transform: translate3d(-1%, 1.2%, 0); }
+}
+
+@keyframes be-wave-light {
+  0% { transform: translateX(-3%) scale(1); opacity: .45; }
+  100% { transform: translateX(3%) scale(1.06); opacity: .9; }
+}
+
+@media (max-width: 800px) {
+  #root .experience-content .app-shell .sidebar {
+    background: rgba(255,253,247,.985) !important;
+    box-shadow: 18px 0 55px rgba(47,67,45,.18) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #root .home-layout.home-premium-minimal::before,
+  #root .home-layout.home-premium-minimal::after,
+  #root .hf-hero-stage::before,
+  #root .hf-hero-stage::after {
+    animation: none !important;
+  }
+}
