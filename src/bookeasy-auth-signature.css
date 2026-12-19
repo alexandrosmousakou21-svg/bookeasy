@@ -299,3 +299,35 @@
     animation-duration: .01ms !important;
   }
 }
+
+/* BOOKEASY AUTH — CREAM INPUT FIELDS */
+#root .auth-layout:not(.home-auth-layout) .auth-form input,
+#root .auth-layout:not(.home-auth-layout) .auth-form textarea {
+  background: #F2EBDD !important;
+  color: #26323F !important;
+  border: 1px solid #AAB8C8 !important;
+  border-radius: 11px !important;
+  caret-color: #26323F !important;
+  -webkit-text-fill-color: #26323F !important;
+}
+
+#root .auth-layout:not(.home-auth-layout) .auth-form input::placeholder,
+#root .auth-layout:not(.home-auth-layout) .auth-form textarea::placeholder {
+  color: #697786 !important;
+  -webkit-text-fill-color: #697786 !important;
+  opacity: 1 !important;
+}
+
+#root .auth-layout:not(.home-auth-layout) .auth-form input:focus,
+#root .auth-layout:not(.home-auth-layout) .auth-form textarea:focus {
+  background: #FFF9EF !important;
+  border-color: #26323F !important;
+  box-shadow: 0 0 0 3px rgba(225,230,239,.25) !important;
+}
+
+#root .auth-layout:not(.home-auth-layout) .auth-form input:-webkit-autofill,
+#root .auth-layout:not(.home-auth-layout) .auth-form input:-webkit-autofill:hover,
+#root .auth-layout:not(.home-auth-layout) .auth-form input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #26323F !important;
+  box-shadow: 0 0 0 1000px #F2EBDD inset !important;
+}

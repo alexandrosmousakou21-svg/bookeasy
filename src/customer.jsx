@@ -213,7 +213,7 @@ function CustomerShell({ children, headerAction }) {
 function BookingSteps({ serviceChosen, timeChosen, detailsDone, finished }) {
   const flags = [serviceChosen, timeChosen, detailsDone, finished];
   const current = finished ? 4 : flags.findIndex((done) => !done);
-  const labels = ["Υπηρεσία", "Ύρα", "Στοιχεία", "Επιβεβαίωση"];
+  const labels = ["Υπηρεσία", "Ώρα", "Στοιχεία", "Επιβεβαίωση"];
   return (
     <ol className="stepper" aria-label="Βήματα κράτησης">
       {labels.map((label, index) => (
@@ -1381,8 +1381,8 @@ export function CustomerBooking({ dashboardMode = false, business: dashboardBusi
           ) : (
             <>
               <div className="booking-title">
-                <span className="eyebrow">BOOK APPOINTMENT</span>
-                <h2>Κλείστε την ώρα σας</h2>
+                <span className="eyebrow">ΚΡΑΤΗΣΗ ΡΑΝΤΕΒΟΥ</span>
+                <h2>Κλείστε το ραντεβού σας</h2>
                 <p>Επιλέξτε υπηρεσία, επαγγελματία και διαθέσιμη ώρα.</p>
               </div>
               <label>
